@@ -25,6 +25,8 @@
     --leaf-soft:#5cb368;
     --gold:#c69a3c;
     --gold-soft:#dbb868;
+    --brand:#5b3a8c;
+    --brand-soft:#7a55ad;
     --rule:rgba(13,26,18,0.13);
     --rule-soft:rgba(13,26,18,0.06);
     --display:'Fraunces', 'Times New Roman', serif;
@@ -55,6 +57,19 @@
   }
  
   .wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+ 
+  /* ─── DOTxLabs wordmark ─────────────────── */
+  .brand{
+    color:var(--brand);
+    font-weight:600;
+    text-transform:none !important;
+    letter-spacing:.005em;
+    white-space:nowrap;
+  }
+  section.dark .brand, section.forest .brand, .closing .brand{
+    color:var(--brand-soft);
+  }
+ 
   @media (max-width:720px){.wrap{padding:0 22px}}
  
   /* ─── Topbar ─────────────────────── */
@@ -79,12 +94,14 @@
   .topbar-mark .x{
     width:22px;height:22px;
     display:grid;place-items:center;
-    background:var(--forest);color:var(--bone);
+    background:var(--brand);color:var(--bone);
     font-family:var(--display);
     font-weight:700;
     font-size:14px;
     line-height:1;
     border-radius:50%;
+    text-transform:none;
+    font-style:italic;
   }
   .topbar-meta{display:flex;gap:24px;color:rgba(13,26,18,.55)}
   .topbar-meta span:last-child{color:var(--forest)}
@@ -551,7 +568,7 @@
     max-width:64ch;
   }
  
-  /* device pairing: desktop + phone floating together */
+  /* device pairing: desktop + phone floating together (desktop only) */
   .device-pair{
     display:grid;
     grid-template-columns:1fr 232px;
@@ -559,8 +576,64 @@
     align-items:start;
     perspective:1800px;
   }
+ 
+  /* The view-toggle pill — hidden on desktop, shown on mobile */
+  .view-toggle{
+    display:none;
+    margin:0 0 14px;
+    background:rgba(13,26,18,.06);
+    border:1px solid rgba(13,26,18,.1);
+    border-radius:100px;
+    padding:4px;
+    width:fit-content;
+  }
+  .view-toggle button{
+    background:transparent;
+    border:none;
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    padding:8px 16px;
+    border-radius:100px;
+    color:rgba(13,26,18,.55);
+    cursor:pointer;
+    transition:all .25s ease;
+  }
+  .view-toggle button.active{
+    background:var(--forest);
+    color:var(--bone);
+  }
+  .view-toggle button:focus-visible{
+    outline:2px solid var(--brand);
+    outline-offset:2px;
+  }
+ 
+  /* Mobile: stack pair, show toggle, control which device renders */
   @media (max-width:880px){
-    .device-pair{grid-template-columns:1fr;gap:20px}
+    .device-pair{
+      grid-template-columns:1fr;
+      gap:0;
+    }
+    .view-toggle{display:flex}
+    /* By default on mobile: desktop view shown, phone hidden */
+    .mockup-block .device-phone{display:none}
+    .mockup-block .device-desktop{display:block}
+    /* Toggled to mobile view: phone shown without heavy frame chrome, desktop hidden */
+    .mockup-block[data-view="mobile"] .device-desktop{display:none}
+    .mockup-block[data-view="mobile"] .device-phone{
+      display:block;
+      max-width:none;
+      margin:0;
+      background:transparent;
+      padding:0;
+      box-shadow:0 12px 32px -12px rgba(13,26,18,.2);
+      border-radius:18px;
+      border:1px solid rgba(13,26,18,.1);
+    }
+    .mockup-block[data-view="mobile"] .device-phone::before{display:none}
+    .mockup-block[data-view="mobile"] .pview{border-radius:17px}
   }
  
   /* ── Desktop browser frame ── */
@@ -1281,6 +1354,34 @@
     max-width:62ch;
   }
  
+ 
+ 
+  /* Keep desktop mockup proportions on narrow phones — scroll horizontally */
+  @media (max-width:640px){
+    .mockup-block[data-view="desktop"] .device-desktop{
+      overflow-x:auto;
+      -webkit-overflow-scrolling:touch;
+    }
+    .mockup-block[data-view="desktop"] .device-desktop .dview{
+      min-width:760px;
+    }
+    .mockup-block[data-view="desktop"] .device-desktop .dchrome{
+      min-width:760px;
+      position:sticky;left:0;
+    }
+    .mockup-block[data-view="desktop"]::after{
+      content:'Swipe to see the full design →';
+      display:block;
+      font-family:var(--mono);
+      font-size:9.5px;
+      letter-spacing:.1em;
+      color:rgba(13,26,18,.45);
+      margin-top:10px;
+      text-align:right;
+    }
+    .mockup-block[data-view="mobile"]::after{display:none}
+  }
+ 
   /* ─── Function Cards ─────────── */
   .functions-grid{
     margin-top:56px;
@@ -1735,8 +1836,8 @@
 <div class="topbar">
   <div class="topbar-inner">
     <div class="topbar-mark">
-      <div class="x">X</div>
-      <span>DOTxLabs · Possibility Document</span>
+      <div class="x">x</div>
+      <span><span class="brand">DOTxLabs</span> · Possibility Document</span>
     </div>
     <div class="topbar-meta">
       <span>For the Executive Ministry of Food Technology</span>
@@ -1755,7 +1856,7 @@
       <span class="sep">·</span>
       <span>The Executive Ministry of Food Technology</span>
       <span class="sep">·</span>
-      <span>By DOTxLabs</span>
+      <span>By <span class="brand">DOTxLabs</span></span>
     </div>
  
     <h1 class="hero-title">
@@ -1773,7 +1874,7 @@
       </div>
       <div>
         <dt>Prepared By</dt>
-        <dd>DOTxLabs · Building Across Continents</dd>
+        <dd><span class="brand">DOTxLabs</span> · Building Across Continents</dd>
       </div>
       <div>
         <dt>Audience</dt>
@@ -1796,7 +1897,7 @@
       This document responds to the directive from Highly Esteemed Pastor Tom Obiazi: that the existing Loveworld Department of Agriculture website be upgraded into the website of the Executive Ministry of Food Technology, and that a bigger picture of the new Ministry be presented for consideration.
     </p>
     <p class="reveal">
-      We reviewed all eleven functions of the Ministry. This document focuses on the seven where DOTxLabs can be of most service, the functions where design, technology, and growth meet. What follows is the bigger picture: the architecture, those seven functions made into working systems, the Citizen Layer that draws Citizens of the LoveWorld Kingdom into the work, the anchor systems where the Ministry's authority compounds, and the path from this vision to its reality.
+      We reviewed all eleven functions of the Ministry. This document focuses on the seven where <span class="brand">DOTxLabs</span> can be of most service, the functions where design, technology, and growth meet. What follows is the bigger picture: the architecture, those seven functions made into working systems, the Citizen Layer that draws Citizens of the LoveWorld Kingdom into the work, the anchor systems where the Ministry's authority compounds, and the path from this vision to its reality.
     </p>
  
     <div class="toc reveal">
@@ -2043,7 +2144,7 @@
     <div class="mockups">
  
       <!-- ═══ Mockup 1: Ministry Homepage ═══ -->
-      <div class="mockup-block reveal">
+      <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
           <div class="mc-num">i</div>
           <div class="mc-text">
@@ -2051,7 +2152,11 @@
             <p>The first thing the world sees. It states the mandate at full scale, shows the Directorates moving, and makes clear this is a Ministry that spans the nations, not a department with a noticeboard.</p>
           </div>
         </div>
-        <div class="device-pair">
+        <div class="view-toggle" role="group" aria-label="Switch device view">
+            <button type="button" class="active" data-view="desktop">Desktop</button>
+            <button type="button" data-view="mobile">Mobile</button>
+          </div>
+          <div class="device-pair">
  
           <!-- desktop -->
           <div class="device-desktop mk-animate">
@@ -2174,7 +2279,7 @@
       </div>
  
       <!-- ═══ Mockup 2: Directorate Page ═══ -->
-      <div class="mockup-block reveal">
+      <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
           <div class="mc-num">ii</div>
           <div class="mc-text">
@@ -2182,7 +2287,11 @@
             <p>Each Directorate carries its own identity inside the Ministry system. Shown here: Agriculture, the Primary Directorate, holding the existing LDA tagline forward into its new home.</p>
           </div>
         </div>
-        <div class="device-pair">
+        <div class="view-toggle" role="group" aria-label="Switch device view">
+            <button type="button" class="active" data-view="desktop">Desktop</button>
+            <button type="button" data-view="mobile">Mobile</button>
+          </div>
+          <div class="device-pair">
  
           <div class="device-desktop mk-animate">
             <div class="dchrome">
@@ -2290,7 +2399,7 @@
       </div>
  
       <!-- ═══ Mockup 3: Citizen Page ═══ -->
-      <div class="mockup-block reveal">
+      <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
           <div class="mc-num">iii</div>
           <div class="mc-text">
@@ -2298,7 +2407,11 @@
             <p>Where a Citizen of the LoveWorld Kingdom goes from reading to doing. The Watchmen Network, the Pledge, Local Champions, all in one place, with the movement's momentum shown live.</p>
           </div>
         </div>
-        <div class="device-pair">
+        <div class="view-toggle" role="group" aria-label="Switch device view">
+            <button type="button" class="active" data-view="desktop">Desktop</button>
+            <button type="button" data-view="mobile">Mobile</button>
+          </div>
+          <div class="device-pair">
  
           <div class="device-desktop mk-animate">
             <div class="dchrome">
@@ -2402,7 +2515,7 @@
       </div>
  
       <!-- ═══ Mockup 4: The Food Integrity Index — CENTERPIECE ═══ -->
-      <div class="mockup-block reveal">
+      <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
           <div class="mc-num">iv</div>
           <div class="mc-text">
@@ -2410,7 +2523,11 @@
             <p>The Ministry's public authority, and the centrepiece of the whole platform. A Citizen searches any product and sees where it stands. The integrity gauge and the live distribution turn the Ministry's verdict into something the eye understands in a second.</p>
           </div>
         </div>
-        <div class="device-pair">
+        <div class="view-toggle" role="group" aria-label="Switch device view">
+            <button type="button" class="active" data-view="desktop">Desktop</button>
+            <button type="button" data-view="mobile">Mobile</button>
+          </div>
+          <div class="device-pair">
  
           <div class="device-desktop mk-animate">
             <div class="dchrome">
@@ -2675,7 +2792,7 @@
     </div>
  
     <p class="body reveal" style="margin-top:40px;font-size:16px;line-height:1.7;max-width:62ch;">
-      DOTxLabs is ready to build any of the three. The recommendation, when the time comes, will follow from the conversation about how the Ministry intends to grow.
+      <span class="brand">DOTxLabs</span> is ready to build any of the three. The recommendation, when the time comes, will follow from the conversation about how the Ministry intends to grow.
     </p>
   </div>
 </section>
@@ -2690,7 +2807,7 @@
     </h2>
  
     <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
-      We studied all eleven functions. The seven below are where design, technology, and growth carry the most weight, and where DOTxLabs can serve the Ministry directly. Each is shown as something buildable. The deeper mechanics stay for the working sessions, where they belong.
+      We studied all eleven functions. The seven below are where design, technology, and growth carry the most weight, and where <span class="brand">DOTxLabs</span> can serve the Ministry directly. Each is shown as something buildable. The deeper mechanics stay for the working sessions, where they belong.
     </p>
  
     <div class="functions-grid">
@@ -2934,7 +3051,7 @@
     </div>
  
     <p class="partner-line reveal">
-      This is the work DOTxLabs is built for.
+      This is the work <span class="brand">DOTxLabs</span> is built for.
     </p>
   </div>
 </section>
@@ -2949,7 +3066,7 @@
     <div class="signoff reveal">
       <div class="name">
         DOT — <em>David Oluwatomisin Ajai</em>
-        <span>Founder · DOTxLabs</span>
+        <span>Founder · <span class="brand">DOTxLabs</span></span>
       </div>
       <div class="contact">
         david@dotxlabs.com<br>
@@ -2972,6 +3089,18 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
   els.forEach(el => io.observe(el));
+ 
+  // Mockup view toggle (Desktop / Mobile)
+  document.querySelectorAll('.view-toggle').forEach(group => {
+    const block = group.closest('.mockup-block');
+    group.querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const view = btn.getAttribute('data-view');
+        block.setAttribute('data-view', view);
+        group.querySelectorAll('button').forEach(b => b.classList.toggle('active', b === btn));
+      });
+    });
+  });
 </script>
 </body>
 </html>
