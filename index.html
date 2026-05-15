@@ -1,0 +1,2977 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>The Ministry of Food Technology · A Digital Architecture for the Mandate</title>
+<meta name="description" content="A possibility document prepared for the Executive Ministry of Food Technology. Architecture, systems, and what is now possible for the LoveWorld Kingdom." />
+<meta property="og:title" content="The Ministry of Food Technology · A Digital Architecture for the Mandate" />
+<meta property="og:description" content="A possibility document. The bigger picture of the new Ministry, made buildable." />
+ 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+ 
+<style>
+  :root{
+    --ink:#0d1a12;
+    --bone:#fbf8ee;
+    --cream:#f5efde;
+    --cream-soft:#ede4c8;
+    --paper:#f9f3e1;
+    --forest:#0b4d2c;
+    --forest-deep:#063b20;
+    --leaf:#3e9b4a;
+    --leaf-soft:#5cb368;
+    --gold:#c69a3c;
+    --gold-soft:#dbb868;
+    --rule:rgba(13,26,18,0.13);
+    --rule-soft:rgba(13,26,18,0.06);
+    --display:'Fraunces', 'Times New Roman', serif;
+    --body:'Manrope', system-ui, sans-serif;
+    --mono:'JetBrains Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth; -webkit-text-size-adjust:100%}
+  body{
+    background:var(--bone);
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:400;
+    line-height:1.55;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    pointer-events:none;
+    z-index:1;
+    opacity:.28;
+    mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+ 
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
+  @media (max-width:720px){.wrap{padding:0 22px}}
+ 
+  /* ─── Topbar ─────────────────────── */
+  .topbar{
+    position:fixed;top:0;left:0;right:0;
+    z-index:40;
+    background:rgba(251,248,238,.86);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--rule-soft);
+  }
+  .topbar-inner{
+    max-width:1180px;margin:0 auto;
+    padding:14px 32px;
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:11px;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    font-weight:500;
+  }
+  .topbar-mark{display:flex;align-items:center;gap:12px}
+  .topbar-mark .x{
+    width:22px;height:22px;
+    display:grid;place-items:center;
+    background:var(--forest);color:var(--bone);
+    font-family:var(--display);
+    font-weight:700;
+    font-size:14px;
+    line-height:1;
+    border-radius:50%;
+  }
+  .topbar-meta{display:flex;gap:24px;color:rgba(13,26,18,.55)}
+  .topbar-meta span:last-child{color:var(--forest)}
+  @media (max-width:780px){
+    .topbar-meta span:first-child{display:none}
+    .topbar-inner{padding:14px 22px}
+  }
+ 
+  /* ─── HERO ─────────────────────── */
+  .hero{
+    position:relative;
+    padding:170px 0 110px;
+    overflow:hidden;
+    border-bottom:1px solid var(--rule);
+  }
+  .hero-grid{
+    position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 12% 18%, rgba(62,155,74,.08), transparent 55%),
+      radial-gradient(circle at 88% 82%, rgba(198,154,60,.06), transparent 50%);
+    pointer-events:none;
+  }
+  .hero-ornament{
+    position:absolute;
+    top:135px;right:32px;
+    width:170px;height:170px;
+    border:1px solid var(--forest);
+    border-radius:50%;
+    display:grid;place-items:center;
+    text-align:center;
+    font-size:9px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    line-height:1.6;
+    background:var(--bone);
+    transform:rotate(-6deg);
+    z-index:3;
+    color:var(--forest);
+  }
+  .hero-ornament::before{
+    content:'';
+    position:absolute;inset:8px;
+    border:1px solid rgba(11,77,44,.25);
+    border-radius:50%;
+  }
+  .hero-ornament .seal{
+    font-family:var(--display);
+    font-size:28px;
+    font-weight:400;
+    font-style:italic;
+    letter-spacing:-.02em;
+    color:var(--gold);
+    display:block;
+    margin:6px 0 4px;
+    font-variation-settings:"opsz" 144, "SOFT" 100;
+  }
+  @media (max-width:820px){.hero-ornament{display:none}}
+ 
+  .doc-meta{
+    font-size:10px;
+    letter-spacing:.3em;
+    text-transform:uppercase;
+    color:rgba(13,26,18,.55);
+    margin-bottom:36px;
+    font-family:var(--mono);
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  }
+  .doc-meta::before{
+    content:'';width:36px;height:1px;background:var(--gold);
+  }
+  .doc-meta .sep{color:rgba(13,26,18,.25)}
+ 
+  h1.hero-title{
+    font-family:var(--display);
+    font-variation-settings:"opsz" 144, "SOFT" 0, "WONK" 1;
+    font-weight:400;
+    font-size:clamp(48px, 7.6vw, 112px);
+    line-height:.93;
+    letter-spacing:-.038em;
+    color:var(--ink);
+    max-width:18ch;
+  }
+  h1.hero-title em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--forest);
+    font-variation-settings:"opsz" 144, "SOFT" 100, "WONK" 1;
+  }
+  h1.hero-title .gold-mark{color:var(--gold); font-style:italic; font-weight:300}
+ 
+  .hero-deck{
+    margin-top:48px;
+    max-width:600px;
+    font-size:19px;
+    line-height:1.55;
+    color:rgba(13,26,18,.78);
+    font-weight:400;
+  }
+  .hero-deck strong{font-weight:600;color:var(--ink)}
+ 
+  .hero-particulars{
+    margin-top:96px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:32px;
+    border-top:1px solid var(--rule);
+    padding-top:28px;
+  }
+  @media (max-width:780px){.hero-particulars{grid-template-columns:repeat(2,1fr); gap:22px}}
+  .hero-particulars dt{
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:rgba(13,26,18,.5);font-weight:500;margin-bottom:6px;
+  }
+  .hero-particulars dd{
+    font-family:var(--display);
+    font-size:17px;
+    font-weight:500;
+    line-height:1.3;
+    font-variation-settings:"opsz" 24;
+  }
+ 
+  /* ─── Intro ─────────────────────── */
+  .intro{
+    padding:90px 0;
+    background:var(--cream);
+    border-bottom:1px solid var(--rule);
+  }
+  .intro-eyebrow{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--forest);font-weight:500;
+    margin-bottom:24px;
+    display:flex;align-items:center;gap:14px;
+  }
+  .intro-eyebrow::before{
+    content:'';width:32px;height:1px;background:var(--forest);
+  }
+  .intro h2{
+    font-family:var(--display);
+    font-variation-settings:"opsz" 144, "SOFT" 0;
+    font-weight:400;
+    font-size:clamp(34px, 4.6vw, 56px);
+    line-height:1.02;
+    letter-spacing:-.03em;
+    margin-bottom:32px;
+    max-width:22ch;
+  }
+  .intro h2 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--forest);
+    font-variation-settings:"opsz" 144, "SOFT" 100;
+  }
+  .intro p{
+    font-size:17px;
+    line-height:1.65;
+    color:rgba(13,26,18,.78);
+    max-width:62ch;
+    margin-bottom:18px;
+  }
+  .toc{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:0;
+    border-top:1px solid var(--rule);
+  }
+  @media (max-width:780px){.toc{grid-template-columns:1fr}}
+  .toc-item{
+    padding:18px 0;
+    border-bottom:1px solid var(--rule);
+    display:flex;align-items:baseline;gap:16px;
+  }
+  .toc-item:nth-child(odd){border-right:1px solid var(--rule);padding-right:24px}
+  .toc-item:nth-child(even){padding-left:24px}
+  @media (max-width:780px){
+    .toc-item:nth-child(odd){border-right:none;padding-right:0}
+    .toc-item:nth-child(even){padding-left:0}
+  }
+  .toc-num{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:22px;
+    font-weight:300;
+    color:var(--gold);
+    min-width:38px;
+    font-variation-settings:"opsz" 36, "SOFT" 100;
+  }
+  .toc-content{flex:1}
+  .toc-title{
+    font-family:var(--display);
+    font-size:18px;
+    font-weight:500;
+    line-height:1.2;
+    color:var(--ink);
+    font-variation-settings:"opsz" 28;
+  }
+  .toc-sub{
+    font-size:12.5px;
+    color:rgba(13,26,18,.62);
+    margin-top:2px;
+  }
+ 
+  /* ─── Chapter Frame ─────────────── */
+  section.chapter{
+    padding:130px 0;
+    border-bottom:1px solid var(--rule);
+    position:relative;
+  }
+  section.dark{
+    background:var(--forest-deep);
+    color:var(--bone);
+  }
+  section.forest{
+    background:var(--forest);
+    color:var(--bone);
+  }
+  section.cream{background:var(--cream)}
+  section.paper{background:var(--paper)}
+ 
+  .chapter-tag{
+    display:flex;align-items:baseline;gap:18px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.14em;
+    color:rgba(13,26,18,.55);
+    margin-bottom:10px;
+  }
+  section.dark .chapter-tag, section.forest .chapter-tag{color:rgba(251,248,238,.55)}
+  .chapter-tag .roman{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:46px;
+    font-weight:300;
+    color:var(--gold);
+    line-height:1;
+    font-variation-settings:"opsz" 72, "SOFT" 100;
+  }
+ 
+  .chapter-kicker{
+    font-size:11px;
+    letter-spacing:.28em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--leaf);
+    margin-bottom:28px;
+  }
+  section.dark .chapter-kicker, section.forest .chapter-kicker{color:var(--gold-soft)}
+ 
+  h2.chapter-title{
+    font-family:var(--display);
+    font-variation-settings:"opsz" 144, "SOFT" 0;
+    font-weight:400;
+    font-size:clamp(38px, 5.4vw, 72px);
+    line-height:.98;
+    letter-spacing:-.03em;
+    margin-bottom:44px;
+    max-width:20ch;
+  }
+  h2.chapter-title em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--forest);
+    font-variation-settings:"opsz" 144, "SOFT" 100;
+  }
+  section.dark h2.chapter-title em, section.forest h2.chapter-title em{color:var(--gold-soft)}
+ 
+  p.lede{
+    font-family:var(--display);
+    font-size:24px;
+    line-height:1.45;
+    font-weight:300;
+    letter-spacing:-.01em;
+    max-width:38ch;
+    color:var(--ink);
+    font-variation-settings:"opsz" 36, "SOFT" 50;
+  }
+  section.dark p.lede, section.forest p.lede{color:var(--bone)}
+ 
+  p.body{
+    font-size:16px;
+    line-height:1.65;
+    color:rgba(13,26,18,.8);
+    max-width:62ch;
+  }
+  section.dark p.body, section.forest p.body{color:rgba(251,248,238,.82)}
+ 
+  /* ─── Quote ─────────── */
+  .pull-quote{
+    border-left:2px solid var(--gold);
+    padding:10px 0 10px 28px;
+    margin:32px 0;
+    max-width:54ch;
+  }
+  .pull-quote blockquote{
+    font-family:var(--display);
+    font-size:23px;
+    line-height:1.4;
+    font-weight:300;
+    font-style:italic;
+    color:var(--bone);
+    font-variation-settings:"opsz" 48, "SOFT" 100;
+  }
+  section.cream .pull-quote blockquote{color:var(--ink)}
+  .pull-quote cite{
+    display:block;
+    margin-top:18px;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-style:normal;
+    color:rgba(251,248,238,.6);
+  }
+  section.cream .pull-quote cite{color:rgba(13,26,18,.55)}
+ 
+  /* ─── Two col ─── */
+  .two-col{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  @media (max-width:900px){.two-col{grid-template-columns:1fr;gap:40px}}
+ 
+  /* ─── Hierarchy Diagram ─────────── */
+  .diagram-frame{
+    margin-top:64px;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    padding:48px 36px 56px;
+    position:relative;
+  }
+  .diagram-frame .diagram-label{
+    position:absolute;
+    top:-9px;left:32px;
+    background:var(--cream);
+    padding:0 14px;
+    font-family:var(--mono);
+    font-size:10px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--gold);font-weight:600;
+  }
+  .diagram-svg{width:100%;height:auto;display:block}
+ 
+  /* ─── Architecture Options ─────── */
+  .options-row{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  @media (max-width:900px){.options-row{grid-template-columns:1fr}}
+  .opt{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    padding:36px 30px 40px;
+    position:relative;
+  }
+  .opt-num{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.18em;
+    color:var(--gold);
+    margin-bottom:16px;
+    display:flex;align-items:center;gap:10px;
+    font-weight:600;
+  }
+  .opt-num::after{
+    content:'';
+    flex:1;height:1px;
+    background:var(--rule-soft);
+  }
+  .opt h3{
+    font-family:var(--display);
+    font-size:23px;
+    font-weight:500;
+    line-height:1.2;
+    letter-spacing:-.015em;
+    margin-bottom:12px;
+    font-variation-settings:"opsz" 36;
+  }
+  .opt h3 em{font-style:italic;font-weight:300;color:var(--forest);font-variation-settings:"opsz" 36, "SOFT" 100}
+  .opt p.brief{
+    font-size:14.5px;
+    line-height:1.6;
+    color:rgba(13,26,18,.74);
+    margin-bottom:20px;
+  }
+  .opt .pros-label, .opt .cons-label{
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;
+    margin-bottom:6px;display:block;
+  }
+  .opt .pros-label{color:var(--leaf)}
+  .opt .cons-label{color:var(--gold);margin-top:14px}
+  .opt ul{list-style:none}
+  .opt ul li{
+    padding:3px 0 3px 14px;
+    color:rgba(13,26,18,.74);
+    font-size:13px;
+    line-height:1.55;
+    position:relative;
+  }
+  .opt ul li::before{
+    content:'';
+    position:absolute;left:0;top:13px;
+    width:6px;height:1px;
+    background:var(--leaf);
+  }
+  .opt .cons li::before{background:var(--gold)}
+ 
+  /* ─── Chapter III · Page Mockups ─────────── */
+  .showpiece-intro{
+    font-size:17px;line-height:1.65;
+    color:rgba(13,26,18,.8);
+    max-width:64ch;
+  }
+ 
+  /* import a monumental display sans for the mockups only */
+  /* Bricolage Grotesque loaded in <head> */
+ 
+  .mockups{
+    margin-top:64px;
+    display:flex;
+    flex-direction:column;
+    gap:96px;
+  }
+  .mockup-block{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:24px;
+  }
+  .mockup-caption{
+    display:flex;
+    align-items:baseline;
+    gap:18px;
+    max-width:70ch;
+  }
+  .mockup-caption .mc-num{
+    font-family:var(--display);
+    font-style:italic;
+    font-size:34px;
+    font-weight:300;
+    color:var(--gold);
+    line-height:1;
+    font-variation-settings:"opsz" 48, "SOFT" 100;
+    flex-shrink:0;
+  }
+  .mockup-caption .mc-text h3{
+    font-family:var(--display);
+    font-size:25px;
+    font-weight:500;
+    line-height:1.18;
+    letter-spacing:-.015em;
+    font-variation-settings:"opsz" 36;
+    margin-bottom:5px;
+  }
+  .mockup-caption .mc-text h3 em{font-style:italic;font-weight:300;color:var(--forest);font-variation-settings:"opsz" 36, "SOFT" 100}
+  .mockup-caption .mc-text p{
+    font-size:14px;
+    color:rgba(13,26,18,.66);
+    line-height:1.6;
+    max-width:64ch;
+  }
+ 
+  /* device pairing: desktop + phone floating together */
+  .device-pair{
+    display:grid;
+    grid-template-columns:1fr 232px;
+    gap:24px;
+    align-items:start;
+    perspective:1800px;
+  }
+  @media (max-width:880px){
+    .device-pair{grid-template-columns:1fr;gap:20px}
+  }
+ 
+  /* ── Desktop browser frame ── */
+  .device-desktop{
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+    box-shadow:
+      0 2px 4px rgba(13,26,18,.04),
+      0 12px 24px -8px rgba(13,26,18,.12),
+      0 40px 80px -24px rgba(13,26,18,.34);
+    border:1px solid rgba(13,26,18,.1);
+  }
+  .dchrome{
+    background:linear-gradient(180deg,#f3ecdb,#ece2cb);
+    border-bottom:1px solid rgba(13,26,18,.1);
+    padding:11px 16px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .dchrome-dot{width:10px;height:10px;border-radius:50%}
+  .dchrome-url{
+    margin-left:14px;
+    background:rgba(251,248,238,.85);
+    border:1px solid rgba(13,26,18,.1);
+    border-radius:7px;
+    padding:5px 16px;
+    font-family:var(--mono);
+    font-size:10.5px;
+    color:rgba(13,26,18,.55);
+    flex:1;max-width:360px;
+    display:flex;align-items:center;gap:7px;
+  }
+  .dchrome-url::before{
+    content:'';
+    width:9px;height:9px;border-radius:2px;
+    background:var(--leaf);
+    flex-shrink:0;
+  }
+  .dview{position:relative;overflow:hidden;background:var(--bone)}
+ 
+  /* ── Phone frame ── */
+  .device-phone{
+    border-radius:30px;
+    background:#0d1a12;
+    padding:8px;
+    box-shadow:
+      0 2px 6px rgba(13,26,18,.1),
+      0 18px 44px -10px rgba(13,26,18,.4);
+    position:relative;
+  }
+  .device-phone::before{
+    content:'';
+    position:absolute;top:20px;left:50%;transform:translateX(-50%);
+    width:54px;height:5px;border-radius:3px;
+    background:rgba(251,248,238,.22);
+    z-index:5;
+  }
+  .pview{
+    border-radius:23px;
+    overflow:hidden;
+    background:var(--bone);
+    position:relative;
+  }
+  @media (max-width:880px){
+    .device-phone{max-width:248px;margin:0 auto}
+  }
+ 
+  /* ══════════ MOCKUP INTERIOR SYSTEM ══════════ */
+  .mk{
+    font-family:'Bricolage Grotesque', var(--body);
+    color:var(--ink);
+    text-rendering:optimizeLegibility;
+  }
+  .mk *{box-sizing:border-box}
+ 
+  /* nav */
+  .mk-nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:18px 28px;
+    border-bottom:1px solid rgba(13,26,18,.08);
+    background:rgba(251,248,238,.7);
+  }
+  .mk-wordmark{
+    display:flex;align-items:center;gap:10px;
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:-.01em;
+    color:var(--forest);
+    text-transform:uppercase;
+  }
+  .mk-wordmark .mk-glyph{
+    width:26px;height:26px;
+    background:var(--forest);
+    border-radius:7px;
+    display:grid;place-items:center;
+    color:var(--gold-soft);
+    font-size:14px;
+    font-weight:800;
+  }
+  .mk-navlinks{display:flex;gap:22px}
+  .mk-navlinks span{
+    font-size:11px;font-weight:600;
+    color:rgba(13,26,18,.65);
+    letter-spacing:.01em;
+  }
+  .mk-navcta{
+    background:var(--forest);
+    color:var(--bone);
+    font-size:10px;font-weight:700;
+    padding:9px 16px;border-radius:100px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+ 
+  /* ── Editorial hero (homepage) ── */
+  .mk-hero{
+    position:relative;
+    padding:0;
+    background:var(--bone);
+    overflow:hidden;
+  }
+  .mk-hero-inner{
+    display:grid;
+    grid-template-columns:1.15fr .85fr;
+  }
+  .mk-hero-left{
+    padding:46px 36px 40px;
+    display:flex;flex-direction:column;justify-content:center;
+  }
+  .mk-hero-kicker{
+    font-family:var(--mono);
+    font-size:9px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--terra,#b04a23);
+    margin-bottom:18px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .mk-hero-kicker::before{content:'';width:24px;height:1px;background:var(--terra,#b04a23)}
+  .mk-hero h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:46px;
+    font-weight:800;
+    line-height:.96;
+    letter-spacing:-.04em;
+    color:var(--ink);
+    margin-bottom:18px;
+  }
+  .mk-hero h1 .ital{
+    font-family:var(--display);
+    font-style:italic;
+    font-weight:300;
+    color:var(--forest);
+    font-variation-settings:"opsz" 144,"SOFT" 100;
+    letter-spacing:-.02em;
+  }
+  .mk-hero p{
+    font-size:13px;line-height:1.6;
+    color:rgba(13,26,18,.7);
+    max-width:38ch;margin-bottom:26px;
+  }
+  .mk-hero-actions{display:flex;gap:10px;align-items:center}
+  .mk-btn-solid{
+    background:var(--forest);color:var(--bone);
+    font-size:11px;font-weight:700;
+    padding:12px 22px;border-radius:100px;
+    letter-spacing:.03em;
+  }
+  .mk-btn-text{
+    font-size:11px;font-weight:700;
+    color:var(--ink);
+    letter-spacing:.03em;
+    display:flex;align-items:center;gap:6px;
+  }
+  .mk-btn-text::after{content:'→';color:var(--terra,#b04a23)}
+ 
+  /* hero image — CSS-rendered lush earth composition */
+  .mk-hero-right{
+    position:relative;
+    min-height:340px;
+    background:
+      radial-gradient(ellipse 70% 50% at 70% 20%, rgba(92,179,104,.55), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 30% 90%, rgba(11,77,44,.9), transparent 75%),
+      radial-gradient(circle at 80% 80%, rgba(198,154,60,.5), transparent 55%),
+      linear-gradient(155deg, #2f6b3f, #0b4d2c 60%, #063b20);
+    overflow:hidden;
+  }
+  .mk-hero-right::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(98deg, transparent 0 18px, rgba(251,248,238,.04) 18px 19px),
+      radial-gradient(circle at 60% 35%, rgba(251,248,238,.16), transparent 45%);
+    mix-blend-mode:screen;
+  }
+  /* organic "harvest" rings */
+  .mk-hero-right::after{
+    content:'';position:absolute;
+    width:200px;height:200px;border-radius:50%;
+    right:-50px;top:40px;
+    border:1px solid rgba(251,248,238,.22);
+    box-shadow:
+      0 0 0 22px rgba(251,248,238,.06),
+      0 0 0 48px rgba(251,248,238,.04),
+      inset 0 0 60px rgba(198,154,60,.3);
+  }
+  .mk-hero-floatcard{
+    position:absolute;
+    left:-1px;bottom:26px;
+    background:var(--bone);
+    border-radius:0 14px 14px 0;
+    padding:16px 20px 16px 18px;
+    box-shadow:0 16px 36px -10px rgba(13,26,18,.4);
+    max-width:200px;
+  }
+  .mk-hero-floatcard .fc-stat{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:34px;font-weight:800;
+    line-height:1;letter-spacing:-.03em;
+    color:var(--forest);
+  }
+  .mk-hero-floatcard .fc-label{
+    font-size:9.5px;line-height:1.4;
+    color:rgba(13,26,18,.62);
+    margin-top:5px;
+    font-weight:500;
+  }
+ 
+  /* directorate ticker strip */
+  .mk-ticker{
+    background:var(--ink);
+    color:var(--bone);
+    padding:13px 28px;
+    display:flex;align-items:center;gap:28px;
+    overflow:hidden;
+  }
+  .mk-ticker .tk-label{
+    font-family:var(--mono);
+    font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--gold-soft);
+    flex-shrink:0;
+  }
+  .mk-ticker .tk-items{
+    display:flex;gap:24px;
+    font-size:11px;font-weight:600;
+    color:rgba(251,248,238,.75);
+    white-space:nowrap;
+  }
+  .mk-ticker .tk-items span{display:flex;align-items:center;gap:24px}
+  .mk-ticker .tk-items span::after{content:'·';color:var(--terra,#b04a23)}
+ 
+  /* editorial content band */
+  .mk-editorial{
+    padding:40px 36px;
+    background:var(--bone);
+  }
+  .mk-editorial-head{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-bottom:24px;
+    border-bottom:1px solid rgba(13,26,18,.12);
+    padding-bottom:16px;
+  }
+  .mk-section-label{
+    font-family:var(--mono);
+    font-size:9px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--leaf);
+  }
+  .mk-editorial-head h2{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:27px;font-weight:800;
+    letter-spacing:-.03em;line-height:1;
+    color:var(--ink);
+    max-width:18ch;
+  }
+  .mk-editorial-head .mk-pagenum{
+    font-family:var(--display);
+    font-style:italic;font-size:13px;
+    color:rgba(13,26,18,.4);
+  }
+  .mk-3col{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:rgba(13,26,18,.1);
+    border:1px solid rgba(13,26,18,.1);
+    border-radius:10px;overflow:hidden;
+  }
+  .mk-3col .mk-col{
+    background:var(--bone);
+    padding:20px 18px 22px;
+  }
+  .mk-3col .mk-col-ico{
+    font-family:var(--display);
+    font-style:italic;font-size:26px;
+    color:var(--terra,#b04a23);
+    line-height:1;margin-bottom:14px;
+  }
+  .mk-3col .mk-col h4{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:14px;font-weight:700;
+    letter-spacing:-.01em;
+    margin-bottom:6px;color:var(--ink);
+  }
+  .mk-3col .mk-col p{
+    font-size:10px;line-height:1.55;
+    color:rgba(13,26,18,.6);
+  }
+ 
+  /* ── Directorate page interior ── */
+  .mk-dir-hero{
+    position:relative;
+    padding:38px 36px 34px;
+    background:
+      radial-gradient(ellipse 60% 80% at 88% 30%, rgba(92,179,104,.28), transparent 65%),
+      linear-gradient(165deg,#f3ecda,#e6dcc2);
+    border-bottom:1px solid rgba(13,26,18,.1);
+    overflow:hidden;
+  }
+  .mk-dir-hero::after{
+    content:'';position:absolute;
+    right:-60px;top:-40px;width:240px;height:240px;
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 40% 40%, rgba(11,77,44,.85), transparent 70%),
+      radial-gradient(circle at 70% 70%, rgba(198,154,60,.6), transparent 60%);
+    opacity:.5;
+  }
+  .mk-crumb{
+    font-family:var(--mono);
+    font-size:9px;letter-spacing:.08em;
+    color:rgba(13,26,18,.5);
+    margin-bottom:20px;
+    position:relative;z-index:2;
+  }
+  .mk-crumb span{color:var(--terra,#b04a23)}
+  .mk-dir-hero h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:42px;font-weight:800;
+    letter-spacing:-.04em;line-height:.95;
+    color:var(--forest);
+    margin-bottom:12px;
+    position:relative;z-index:2;
+  }
+  .mk-dir-hero h1 .ital{
+    font-family:var(--display);font-style:italic;font-weight:300;
+    color:var(--terra,#b04a23);
+    font-variation-settings:"opsz" 144,"SOFT" 100;
+  }
+  .mk-dir-hero p{
+    font-size:12px;line-height:1.6;
+    color:rgba(13,26,18,.7);
+    max-width:44ch;
+    position:relative;z-index:2;
+  }
+  .mk-dir-tag{
+    margin-top:16px;
+    font-family:var(--mono);
+    font-size:9px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--leaf);
+    position:relative;z-index:2;
+  }
+  .mk-dir-body{padding:34px 36px;background:var(--bone)}
+  .mk-prog-list{display:flex;flex-direction:column;gap:1px;background:rgba(13,26,18,.1);border:1px solid rgba(13,26,18,.1);border-radius:10px;overflow:hidden}
+  .mk-prog{
+    background:var(--bone);
+    padding:16px 20px;
+    display:flex;align-items:center;gap:16px;
+    transition:background .3s ease;
+  }
+  .mk-prog:hover{background:#fff}
+  .mk-prog-idx{
+    font-family:var(--display);font-style:italic;
+    font-size:18px;color:var(--gold);
+    width:24px;flex-shrink:0;
+  }
+  .mk-prog-main{flex:1}
+  .mk-prog-main h4{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:14px;font-weight:700;color:var(--ink);
+    margin-bottom:2px;letter-spacing:-.01em;
+  }
+  .mk-prog-main p{font-size:10px;color:rgba(13,26,18,.58);line-height:1.5}
+  .mk-prog-arrow{color:var(--terra,#b04a23);font-size:14px}
+ 
+  /* ── Citizen page interior ── */
+  .mk-cit-hero{
+    position:relative;
+    padding:44px 36px 40px;
+    background:linear-gradient(160deg,#0b4d2c,#063b20 70%);
+    color:var(--bone);
+    overflow:hidden;
+  }
+  .mk-cit-hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      radial-gradient(circle at 15% 30%, rgba(92,179,104,.4), transparent 40%),
+      radial-gradient(circle at 85% 75%, rgba(198,154,60,.32), transparent 45%);
+  }
+  .mk-cit-hero::after{
+    content:'';position:absolute;
+    inset:0;
+    background-image:repeating-radial-gradient(circle at 80% 20%, transparent 0 38px, rgba(251,248,238,.05) 38px 39px);
+  }
+  .mk-cit-hero-content{position:relative;z-index:2}
+  .mk-cit-hero .mk-hero-kicker{color:var(--gold-soft)}
+  .mk-cit-hero .mk-hero-kicker::before{background:var(--gold-soft)}
+  .mk-cit-hero h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:40px;font-weight:800;
+    letter-spacing:-.04em;line-height:.97;
+    margin-bottom:14px;max-width:15ch;
+  }
+  .mk-cit-hero h1 .ital{
+    font-family:var(--display);font-style:italic;font-weight:300;
+    color:var(--gold-soft);
+    font-variation-settings:"opsz" 144,"SOFT" 100;
+  }
+  .mk-cit-hero p{
+    font-size:12.5px;line-height:1.6;
+    color:rgba(251,248,238,.78);
+    max-width:40ch;margin-bottom:24px;
+  }
+  .mk-cit-counter{
+    display:flex;gap:30px;
+    border-top:1px solid rgba(251,248,238,.2);
+    padding-top:20px;
+  }
+  .mk-cit-counter .cc-item .cc-num{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:30px;font-weight:800;
+    letter-spacing:-.03em;line-height:1;
+    color:var(--gold-soft);
+  }
+  .mk-cit-counter .cc-item .cc-lbl{
+    font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(251,248,238,.6);margin-top:5px;
+  }
+  .mk-cit-body{padding:34px 36px;background:var(--bone)}
+  .mk-cit-grid{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+  }
+  .mk-cit-card{
+    border:1px solid rgba(13,26,18,.12);
+    border-radius:11px;
+    padding:18px 16px 20px;
+    background:#fff;
+    position:relative;
+    overflow:hidden;
+  }
+  .mk-cit-card::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--leaf),var(--gold));
+  }
+  .mk-cit-card .cit-glyph{
+    width:30px;height:30px;border-radius:8px;
+    background:var(--forest);color:var(--gold-soft);
+    display:grid;place-items:center;
+    font-family:var(--display);font-style:italic;font-size:15px;
+    margin-bottom:12px;
+  }
+  .mk-cit-card h4{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:12.5px;font-weight:700;color:var(--ink);
+    margin-bottom:5px;letter-spacing:-.01em;line-height:1.15;
+  }
+  .mk-cit-card p{font-size:9.5px;line-height:1.5;color:rgba(13,26,18,.6)}
+ 
+  /* ══════════ THE FOOD INTEGRITY INDEX — the centerpiece ══════════ */
+  .mk-index{background:var(--bone)}
+  .mk-index-hero{
+    position:relative;
+    padding:40px 36px 32px;
+    background:
+      radial-gradient(ellipse 50% 70% at 85% 40%, rgba(92,179,104,.3), transparent 60%),
+      linear-gradient(165deg,#0b4d2c,#063b20);
+    color:var(--bone);
+    overflow:hidden;
+  }
+  .mk-index-hero::before{
+    content:'';position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(251,248,238,.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(251,248,238,.05) 1px, transparent 1px);
+    background-size:34px 34px;
+  }
+  .mk-index-hero-content{position:relative;z-index:2}
+  .mk-index-hero .mk-hero-kicker{color:var(--gold-soft);margin-bottom:14px}
+  .mk-index-hero .mk-hero-kicker::before{background:var(--gold-soft)}
+  .mk-index-hero h1{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:34px;font-weight:800;
+    letter-spacing:-.035em;line-height:.98;
+    margin-bottom:18px;max-width:16ch;
+  }
+  .mk-index-hero h1 .ital{
+    font-family:var(--display);font-style:italic;font-weight:300;
+    color:var(--gold-soft);font-variation-settings:"opsz" 144,"SOFT" 100;
+  }
+  .mk-index-search{
+    background:rgba(251,248,238,.1);
+    border:1px solid rgba(251,248,238,.3);
+    border-radius:100px;
+    padding:12px 20px;
+    font-size:11px;color:rgba(251,248,238,.65);
+    display:flex;align-items:center;gap:11px;
+    max-width:420px;
+  }
+  .mk-index-search .mk-mag{
+    width:13px;height:13px;border-radius:50%;
+    border:1.6px solid var(--gold-soft);
+    position:relative;flex-shrink:0;
+  }
+  .mk-index-search .mk-mag::after{
+    content:'';position:absolute;
+    width:5px;height:1.6px;background:var(--gold-soft);
+    bottom:-2px;right:-3px;transform:rotate(45deg);
+  }
+  .mk-index-search .mk-search-cta{
+    margin-left:auto;
+    background:var(--gold);color:#1a1206;
+    font-weight:700;font-size:9px;
+    padding:6px 13px;border-radius:100px;
+    letter-spacing:.04em;text-transform:uppercase;
+  }
+ 
+  /* THE DATA VISUALIZATION — integrity gauge + distribution */
+  .mk-dataviz{
+    padding:30px 36px 36px;
+    background:var(--bone);
+    border-bottom:1px solid rgba(13,26,18,.1);
+  }
+  .mk-dataviz-top{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:24px;
+  }
+  .mk-dataviz-top h3{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:16px;font-weight:800;letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  .mk-dataviz-top .dv-meta{
+    font-family:var(--mono);font-size:9px;
+    color:rgba(13,26,18,.5);letter-spacing:.04em;
+  }
+  .mk-dataviz-main{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:32px;align-items:center;
+  }
+  /* radial integrity gauge */
+  .dv-gauge{
+    position:relative;
+    width:150px;height:150px;
+    flex-shrink:0;
+  }
+  .dv-gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .dv-gauge-center{
+    position:absolute;inset:0;
+    display:flex;flex-direction:column;
+    align-items:center;justify-content:center;
+    text-align:center;
+  }
+  .dv-gauge-center .g-num{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:38px;font-weight:800;
+    letter-spacing:-.04em;line-height:1;
+    color:var(--forest);
+  }
+  .dv-gauge-center .g-lbl{
+    font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:rgba(13,26,18,.55);margin-top:3px;
+  }
+  /* horizontal distribution bars */
+  .dv-bars{display:flex;flex-direction:column;gap:13px}
+  .dv-bar-row{display:flex;flex-direction:column;gap:5px}
+  .dv-bar-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+  }
+  .dv-bar-head .dv-cat{
+    font-size:10.5px;font-weight:700;color:var(--ink);
+    display:flex;align-items:center;gap:7px;
+  }
+  .dv-bar-head .dv-cat::before{
+    content:'';width:8px;height:8px;border-radius:2px;
+  }
+  .dv-bar-row.safe .dv-cat::before{background:var(--leaf)}
+  .dv-bar-row.review .dv-cat::before{background:var(--gold)}
+  .dv-bar-row.flagged .dv-cat::before{background:var(--terra,#b04a23)}
+  .dv-bar-head .dv-val{
+    font-family:var(--mono);font-size:10px;
+    color:rgba(13,26,18,.6);
+  }
+  .dv-bar-track{
+    height:9px;border-radius:5px;
+    background:rgba(13,26,18,.07);
+    overflow:hidden;
+  }
+  .dv-bar-fill{
+    height:100%;border-radius:5px;
+    transform-origin:left;
+  }
+  .dv-bar-row.safe .dv-bar-fill{background:linear-gradient(90deg,var(--leaf),#2f7a39)}
+  .dv-bar-row.review .dv-bar-fill{background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
+  .dv-bar-row.flagged .dv-bar-fill{background:linear-gradient(90deg,#cf6839,var(--terra,#b04a23))}
+ 
+  /* results list */
+  .mk-index-results{padding:26px 36px 34px;background:var(--bone)}
+  .mk-index-results .mk-section-label{margin-bottom:14px;display:block}
+  .mk-result{
+    display:flex;align-items:center;gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid rgba(13,26,18,.09);
+  }
+  .mk-result:last-child{border-bottom:none}
+  .mk-result-thumb{
+    width:38px;height:38px;border-radius:9px;flex-shrink:0;
+  }
+  .mk-result:nth-child(2) .mk-result-thumb{background:linear-gradient(135deg,#7cc088,#3e7a45)}
+  .mk-result:nth-child(3) .mk-result-thumb{background:linear-gradient(135deg,#e8c87a,#c69a3c)}
+  .mk-result:nth-child(4) .mk-result-thumb{background:linear-gradient(135deg,#d98a5f,#a8431e)}
+  .mk-result:nth-child(5) .mk-result-thumb{background:linear-gradient(135deg,#86c891,#2f7a39)}
+  .mk-result-main{flex:1}
+  .mk-result-main .r-name{
+    font-family:'Bricolage Grotesque',sans-serif;
+    font-size:13px;font-weight:700;color:var(--ink);
+    letter-spacing:-.01em;margin-bottom:2px;
+  }
+  .mk-result-main .r-detail{font-size:9.5px;color:rgba(13,26,18,.5)}
+  .mk-verdict{
+    font-family:var(--mono);
+    font-size:8px;letter-spacing:.05em;font-weight:500;
+    padding:5px 10px;border-radius:100px;
+    text-transform:uppercase;white-space:nowrap;
+  }
+  .mk-verdict.safe{background:rgba(62,155,74,.15);color:#2c7a38}
+  .mk-verdict.review{background:rgba(198,154,60,.2);color:#856420}
+  .mk-verdict.flagged{background:rgba(176,74,35,.14);color:#a8431e}
+ 
+  /* ── phone-specific compact interiors ── */
+  .pview .mk-nav{padding:13px 15px}
+  .pview .mk-navlinks{display:none}
+  .pview .mk-wordmark{font-size:10px}
+  .pview .mk-wordmark .mk-glyph{width:21px;height:21px;font-size:11px}
+  .pview .mk-navcta{font-size:8px;padding:7px 11px}
+  .pview .mk-hero-inner{grid-template-columns:1fr}
+  .pview .mk-hero-left{padding:26px 18px 24px}
+  .pview .mk-hero h1{font-size:30px}
+  .pview .mk-hero p{font-size:11px;margin-bottom:18px}
+  .pview .mk-hero-right{min-height:180px}
+  .pview .mk-hero-floatcard{padding:11px 14px;max-width:150px}
+  .pview .mk-hero-floatcard .fc-stat{font-size:24px}
+  .pview .mk-ticker{padding:10px 15px;gap:14px}
+  .pview .mk-ticker .tk-items{font-size:9px}
+  .pview .mk-editorial,.pview .mk-dir-body,.pview .mk-cit-body,
+  .pview .mk-dataviz,.pview .mk-index-results{padding:22px 16px}
+  .pview .mk-dir-hero,.pview .mk-cit-hero,.pview .mk-index-hero{padding:26px 18px 24px}
+  .pview .mk-editorial-head h2{font-size:19px}
+  .pview .mk-dir-hero h1{font-size:30px}
+  .pview .mk-cit-hero h1{font-size:28px}
+  .pview .mk-index-hero h1{font-size:25px}
+  .pview .mk-3col{grid-template-columns:1fr}
+  .pview .mk-cit-grid{grid-template-columns:1fr}
+  .pview .mk-dataviz-main{grid-template-columns:1fr;gap:22px;justify-items:center}
+  .pview .dv-bars{width:100%}
+  .pview .mk-cit-counter{gap:18px}
+  .pview .mk-cit-counter .cc-item .cc-num{font-size:22px}
+  .pview .mk-index-search{max-width:none}
+  .pview .mk-index-search .mk-search-cta{display:none}
+ 
+  /* mockup motion — runs once, static-safe */
+  .js .mk-animate{opacity:0;transform:translateY(14px)}
+  .js .mockup-block.in .mk-animate{
+    opacity:1;transform:translateY(0);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .js .mockup-block.in .mk-animate.d1{transition-delay:.08s}
+  .js .mockup-block.in .mk-animate.d2{transition-delay:.16s}
+  .js .mockup-block.in .mk-animate.d3{transition-delay:.24s}
+  .js .dv-bar-fill{transform:scaleX(0)}
+  .js .mockup-block.in .dv-bar-fill{
+    transform:scaleX(1);
+    transition:transform 1.1s cubic-bezier(.6,0,.2,1) .3s;
+  }
+  .js .dv-gauge-arc{
+    stroke-dasharray:var(--arc-len);
+    stroke-dashoffset:var(--arc-len);
+  }
+  .js .mockup-block.in .dv-gauge-arc{
+    stroke-dashoffset:var(--arc-off);
+    transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1) .35s;
+  }
+  @media (prefers-reduced-motion:reduce){
+    .js .mk-animate,.js .dv-bar-fill,.js .dv-gauge-arc{
+      opacity:1 !important;transform:none !important;
+      stroke-dashoffset:var(--arc-off) !important;transition:none !important;
+    }
+  }
+ 
+  /* demoted architecture options */
+  .arch-divider{
+    margin-top:96px;
+    padding-top:48px;
+    border-top:1px solid var(--rule);
+  }
+  .arch-divider .ad-label{
+    font-family:var(--mono);
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--leaf);
+    margin-bottom:14px;
+  }
+  .arch-divider h3{
+    font-family:var(--display);
+    font-size:28px;font-weight:400;
+    letter-spacing:-.02em;
+    margin-bottom:14px;
+    max-width:24ch;
+  }
+  .arch-divider h3 em{font-style:italic;font-weight:300;color:var(--forest);font-variation-settings:"opsz" 36, "SOFT" 100}
+  .arch-divider .ad-intro{
+    font-size:15px;line-height:1.65;
+    color:rgba(13,26,18,.72);
+    max-width:62ch;
+  }
+ 
+  /* ─── Function Cards ─────────── */
+  .functions-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:18px;
+  }
+  @media (max-width:780px){.functions-grid{grid-template-columns:1fr}}
+  .func{
+    background:var(--cream);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    padding:32px 28px 36px;
+    position:relative;
+    transition:background .4s ease, transform .4s ease;
+  }
+  .func:hover{background:var(--paper); transform:translateY(-2px)}
+  .func-head{
+    display:flex;align-items:baseline;justify-content:space-between;
+    margin-bottom:12px;gap:14px;
+  }
+  .func-num{
+    font-family:var(--display);
+    font-size:36px;
+    font-weight:300;
+    line-height:1;
+    color:var(--gold);
+    font-variation-settings:"opsz" 72;
+    letter-spacing:-.02em;
+  }
+  .func-cat{
+    font-family:var(--mono);
+    font-size:10px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--leaf);font-weight:600;
+  }
+  .func h4{
+    font-family:var(--display);
+    font-size:22px;
+    line-height:1.2;
+    font-weight:500;
+    letter-spacing:-.01em;
+    margin-bottom:10px;
+    font-variation-settings:"opsz" 28;
+  }
+  .func h4 em{font-style:italic;font-weight:300;color:var(--forest);font-variation-settings:"opsz" 28, "SOFT" 100}
+  .func > p{
+    font-size:14px;
+    line-height:1.55;
+    color:rgba(13,26,18,.72);
+    margin-bottom:14px;
+  }
+  .func .systems{
+    border-top:1px solid var(--rule-soft);
+    padding-top:14px;
+    list-style:none;
+  }
+  .func .systems li{
+    font-size:12.5px;
+    color:rgba(13,26,18,.72);
+    padding:3px 0 3px 16px;
+    position:relative;
+    line-height:1.55;
+    font-family:var(--mono);
+    letter-spacing:.01em;
+  }
+  .func .systems li::before{
+    content:'+';
+    position:absolute;left:0;top:2px;
+    color:var(--gold);font-weight:600;
+  }
+ 
+  /* ─── Citizen Layer Cards ──────── */
+  .citizen-grid{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:12px;
+  }
+  @media (max-width:1000px){.citizen-grid{grid-template-columns:repeat(2,1fr);gap:14px}}
+  @media (max-width:600px){.citizen-grid{grid-template-columns:1fr}}
+  .citizen-card{
+    background:rgba(251,248,238,.05);
+    border:1px solid rgba(251,248,238,.15);
+    border-radius:14px;
+    padding:26px 22px 30px;
+    position:relative;
+    transition:background .4s ease, border-color .4s ease;
+  }
+  .citizen-card:hover{
+    background:rgba(251,248,238,.08);
+    border-color:rgba(219,184,104,.4);
+  }
+  .citizen-icon{
+    width:42px;height:42px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+    display:grid;place-items:center;
+    color:var(--gold);
+    font-family:var(--display);
+    font-size:18px;
+    font-style:italic;
+    font-weight:400;
+    margin-bottom:18px;
+    font-variation-settings:"opsz" 36, "SOFT" 100;
+  }
+  .citizen-card h4{
+    font-family:var(--display);
+    font-size:19px;
+    line-height:1.2;
+    font-weight:500;
+    color:var(--bone);
+    margin-bottom:10px;
+    font-variation-settings:"opsz" 28;
+  }
+  .citizen-card h4 em{font-style:italic;font-weight:300;color:var(--gold-soft);font-variation-settings:"opsz" 28, "SOFT" 100}
+  .citizen-card p{
+    font-size:13.5px;
+    line-height:1.55;
+    color:rgba(251,248,238,.78);
+  }
+ 
+  /* ─── Anchor Systems ─────── */
+  .anchors-stack{margin-top:56px;display:flex;flex-direction:column;gap:22px}
+  .anchor{
+    border:1px solid var(--rule);
+    border-radius:16px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:340px 1fr;
+    background:var(--paper);
+  }
+  @media (max-width:900px){.anchor{grid-template-columns:1fr}}
+  .anchor-side{
+    padding:36px 32px;
+    background:var(--forest);
+    color:var(--bone);
+  }
+  .anchor-tag{
+    font-family:var(--mono);
+    font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+    color:var(--gold-soft);
+    margin-bottom:18px;font-weight:600;
+  }
+  .anchor-side h3{
+    font-family:var(--display);
+    font-size:30px;
+    line-height:1.1;
+    font-weight:400;
+    letter-spacing:-.025em;
+    color:var(--bone);
+    margin-bottom:14px;
+    font-variation-settings:"opsz" 48;
+  }
+  .anchor-side h3 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--gold-soft);
+    font-variation-settings:"opsz" 48, "SOFT" 100;
+  }
+  .anchor-side .anchor-fn{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.08em;
+    color:rgba(251,248,238,.62);
+    margin-top:22px;padding-top:16px;
+    border-top:1px solid rgba(251,248,238,.18);
+  }
+  .anchor-body{padding:36px 36px}
+  .anchor-body p{
+    font-size:15px;
+    line-height:1.65;
+    color:rgba(13,26,18,.78);
+    margin-bottom:16px;
+  }
+  .anchor-body p:last-child{margin-bottom:0}
+  .anchor-body p strong{color:var(--ink);font-weight:600}
+  .anchor-body ul{list-style:none;margin:12px 0 18px;padding-left:0}
+  .anchor-body ul li{
+    font-size:13.5px;
+    line-height:1.6;
+    color:rgba(13,26,18,.74);
+    padding:4px 0 4px 18px;
+    position:relative;
+  }
+  .anchor-body ul li::before{
+    content:'';
+    position:absolute;left:0;top:13px;
+    width:8px;height:1px;
+    background:var(--gold);
+  }
+  .anchor-body .impact{
+    margin-top:6px;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    font-weight:600;
+    color:var(--forest);
+    font-family:var(--mono);
+  }
+ 
+  /* ─── Path Forward Phases ─────── */
+  .phases-row{
+    margin-top:48px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  @media (max-width:900px){.phases-row{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:560px){.phases-row{grid-template-columns:1fr}}
+  .phase{
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-radius:14px;
+    padding:28px 22px 32px;
+    position:relative;
+  }
+  .phase-num{
+    width:36px;height:36px;
+    background:var(--forest);
+    color:var(--bone);
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-family:var(--display);
+    font-size:16px;
+    font-weight:500;
+    margin-bottom:18px;
+    font-variation-settings:"opsz" 24;
+  }
+  .phase h4{
+    font-family:var(--display);
+    font-size:20px;
+    line-height:1.2;
+    font-weight:500;
+    margin-bottom:10px;
+    font-variation-settings:"opsz" 28;
+  }
+  .phase h4 em{font-style:italic;font-weight:300;color:var(--forest);font-variation-settings:"opsz" 28, "SOFT" 100}
+  .phase p{
+    font-size:13.5px;
+    line-height:1.6;
+    color:rgba(13,26,18,.72);
+  }
+  .partner-line{
+    margin-top:48px;
+    font-family:var(--display);
+    font-size:22px;
+    line-height:1.4;
+    font-weight:400;
+    font-style:italic;
+    color:var(--ink);
+    max-width:46ch;
+    font-variation-settings:"opsz" 36, "SOFT" 100;
+  }
+  .growth-note{
+    margin-top:48px;
+    padding:32px 34px;
+    background:var(--paper);
+    border:1px solid var(--rule);
+    border-left:3px solid var(--leaf);
+    border-radius:12px;
+    max-width:62ch;
+  }
+  .growth-note-label{
+    font-family:var(--mono);
+    font-size:10px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--leaf);font-weight:600;
+    margin-bottom:12px;
+  }
+  .growth-note p{
+    font-size:15.5px;
+    line-height:1.7;
+    color:rgba(13,26,18,.78);
+  }
+ 
+  /* ─── Closing ─── */
+  .closing{
+    padding:140px 0 100px;
+    background:var(--ink);
+    color:var(--bone);
+    position:relative;
+    overflow:hidden;
+  }
+  .closing::before{
+    content:'';
+    position:absolute;
+    top:-200px; right:-200px;
+    width:600px;height:600px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(198,154,60,.14), transparent 70%);
+  }
+  .closing::after{
+    content:'';
+    position:absolute;
+    bottom:-300px; left:-150px;
+    width:700px;height:700px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(11,77,44,.28), transparent 70%);
+  }
+  .closing .wrap{position:relative;z-index:2}
+  .closing-quote{
+    font-family:var(--display);
+    font-size:clamp(38px, 5.2vw, 68px);
+    line-height:1.1;
+    font-weight:300;
+    letter-spacing:-.025em;
+    max-width:24ch;
+    margin-bottom:64px;
+    font-variation-settings:"opsz" 144, "SOFT" 50;
+  }
+  .closing-quote em{
+    font-style:italic;
+    color:var(--gold-soft);
+    font-variation-settings:"opsz" 144, "SOFT" 100;
+  }
+  .signoff{
+    margin-top:72px;
+    border-top:1px solid rgba(251,248,238,.18);
+    padding-top:36px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:24px;
+  }
+  .signoff .name{
+    font-family:var(--display);
+    font-size:30px;
+    font-weight:400;
+    line-height:1.1;
+    font-variation-settings:"opsz" 48;
+  }
+  .signoff .name em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--gold-soft);
+  }
+  .signoff .name span{
+    display:block;
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:rgba(251,248,238,.55);
+    margin-top:10px;
+    font-weight:500;
+  }
+  .signoff .contact{
+    font-size:13px;
+    line-height:1.7;
+    color:rgba(251,248,238,.78);
+    text-align:right;
+  }
+  @media (max-width:640px){.signoff .contact{text-align:left}}
+ 
+  /* ─── Reveal ─── */
+  .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+  .js .reveal.in{opacity:1;transform:translateY(0)}
+  @media (prefers-reduced-motion: reduce){
+    .js .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+ 
+  /* ─── Print / PDF ─── */
+  @media print{
+    *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important; }
+    body{background:var(--bone) !important}
+    body::before{display:none !important}
+    .topbar{display:none !important}
+    .js .reveal{opacity:1 !important;transform:none !important;transition:none !important}
+    section.chapter, .anchor, .func, .opt, .citizen-card, .phase{break-inside:avoid;page-break-inside:avoid}
+    .hero{padding:60px 0 40px}
+  }
+ 
+  /* ─── Mobile hardening · tablet ─── */
+  @media (max-width:640px){
+    section.chapter{padding:80px 0}
+    .intro{padding:64px 0}
+    h2.chapter-title{font-size:clamp(32px,8vw,42px);margin-bottom:32px}
+    .chapter-tag .roman{font-size:38px}
+    p.lede{font-size:20px}
+    .hero{padding:130px 0 70px}
+    h1.hero-title{font-size:clamp(40px,11vw,60px)}
+    .hero-deck{font-size:17px;margin-top:36px}
+    .hero-particulars{margin-top:56px;gap:18px}
+    .diagram-frame{padding:32px 16px 36px}
+    .diagram-frame .diagram-label{left:16px;font-size:9px}
+    .mockup-caption .mc-num{font-size:24px}
+    .mockup-caption .mc-text h3{font-size:20px}
+    .browser-url{max-width:160px;font-size:9px}
+    .browser-bar{padding:9px 12px}
+    .mockups{gap:44px}
+    .arch-divider{margin-top:56px;padding-top:36px}
+    .arch-divider h3{font-size:23px}
+    .closing-quote{font-size:clamp(30px,8vw,40px);margin-bottom:44px}
+    .signoff{flex-direction:column;align-items:flex-start;gap:20px}
+    .signoff .contact{text-align:left}
+    .anchor-side{padding:28px 24px}
+    .anchor-side h3{font-size:27px}
+    .anchor-body{padding:28px 24px}
+    .growth-note{padding:26px 24px}
+    .func{padding:26px 22px 30px}
+  }
+ 
+  /* ─── Mobile hardening · narrow phone ~380px ─── */
+  @media (max-width:440px){
+    .wrap{padding:0 18px}
+    section.chapter{padding:64px 0}
+    h2.chapter-title{font-size:30px;letter-spacing:-.02em}
+    .chapter-kicker{margin-bottom:20px}
+    h1.hero-title{font-size:40px}
+    .hero{padding:120px 0 60px}
+    .doc-meta{font-size:9px;letter-spacing:.18em}
+    .hero-particulars{grid-template-columns:1fr;gap:16px}
+    .toc-num{font-size:18px;min-width:30px}
+    .toc-title{font-size:16px}
+    p.lede{font-size:18px}
+    p.body, .showpiece-intro{font-size:15px !important}
+    .browser-url{max-width:120px}
+    .browser-bar{gap:6px}
+    .mk-nav{padding:12px 16px}
+    .mk-logo{font-size:12px}
+    .mk-navcta{font-size:9px;padding:6px 10px}
+    .mk-hero,.mk-band,.mk-dir-hero,.mk-index-top,.mk-index-results{padding-left:16px;padding-right:16px}
+    .mk-hero{padding-top:38px;padding-bottom:36px}
+    .mk-hero h1{font-size:23px}
+    .mk-hero-btns{flex-wrap:wrap;gap:8px}
+    .mk-band h2,.mk-dir-hero h1,.mk-index-top h1{font-size:19px}
+    .citizen-card{padding:24px 20px 26px}
+    .anchor-side h3{font-size:24px}
+    .phase{padding:24px 20px 28px}
+    .partner-line{font-size:19px}
+    .opt{padding:28px 22px 32px}
+    /* Keep diagrams legible: scroll rather than shrink to nothing */
+    .diagram-frame{overflow-x:auto;-webkit-overflow-scrolling:touch}
+    .diagram-svg{min-width:560px}
+    .diagram-frame::after{
+      content:'Scroll to see the full diagram →';
+      display:block;
+      font-family:var(--mono);
+      font-size:9px;
+      letter-spacing:.1em;
+      color:rgba(13,26,18,.45);
+      margin-top:12px;
+      text-align:right;
+    }
+  }
+</style>
+</head>
+<body>
+ 
+<!-- ───── Topbar ───── -->
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-mark">
+      <div class="x">X</div>
+      <span>DOTxLabs · Possibility Document</span>
+    </div>
+    <div class="topbar-meta">
+      <span>For the Executive Ministry of Food Technology</span>
+      <span>Internal</span>
+    </div>
+  </div>
+</div>
+ 
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-ornament">Possibility<span class="seal">Document</span>2026</div>
+  <div class="wrap">
+    <div class="doc-meta">
+      <span>Prepared for Highly Esteemed Pastor Tom Obiazi</span>
+      <span class="sep">·</span>
+      <span>The Executive Ministry of Food Technology</span>
+      <span class="sep">·</span>
+      <span>By DOTxLabs</span>
+    </div>
+ 
+    <h1 class="hero-title">
+      A digital architecture <em>equal to</em> <span class="gold-mark">the Mandate.</span>
+    </h1>
+ 
+    <p class="hero-deck">
+      A vision of what is possible for the Executive Ministry of Food Technology. The systems, the structures, and the economic engine that the eleven functions of the Ministry call for. <strong>Every piece named here is buildable.</strong>
+    </p>
+ 
+    <dl class="hero-particulars">
+      <div>
+        <dt>Subject</dt>
+        <dd>Digital Architecture of the Ministry</dd>
+      </div>
+      <div>
+        <dt>Prepared By</dt>
+        <dd>DOTxLabs · Building Across Continents</dd>
+      </div>
+      <div>
+        <dt>Audience</dt>
+        <dd>Ministry Leadership &amp; Highly Esteemed CEC</dd>
+      </div>
+      <div>
+        <dt>Status</dt>
+        <dd>For Review &amp; Reflection</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+ 
+<!-- ═══════════════ INTRO ═══════════════ -->
+<section class="intro">
+  <div class="wrap">
+    <div class="intro-eyebrow reveal">A Note Before You Begin</div>
+    <h2 class="reveal">A short orientation to <em>what follows.</em></h2>
+    <p class="reveal">
+      This document responds to the directive from Highly Esteemed Pastor Tom Obiazi: that the existing Loveworld Department of Agriculture website be upgraded into the website of the Executive Ministry of Food Technology, and that a bigger picture of the new Ministry be presented for consideration.
+    </p>
+    <p class="reveal">
+      We reviewed all eleven functions of the Ministry. This document focuses on the seven where DOTxLabs can be of most service, the functions where design, technology, and growth meet. What follows is the bigger picture: the architecture, those seven functions made into working systems, the Citizen Layer that draws Citizens of the LoveWorld Kingdom into the work, the anchor systems where the Ministry's authority compounds, and the path from this vision to its reality.
+    </p>
+ 
+    <div class="toc reveal">
+      <div class="toc-item">
+        <div class="toc-num">I</div>
+        <div class="toc-content">
+          <div class="toc-title">The Mandate</div>
+          <div class="toc-sub">The spiritual frame and the founding words</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-num">II</div>
+        <div class="toc-content">
+          <div class="toc-title">The New Structure</div>
+          <div class="toc-sub">From Department to Ministry, illustrated</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-num">III</div>
+        <div class="toc-content">
+          <div class="toc-title">The Website, Seen</div>
+          <div class="toc-sub">Proposed page designs for the Ministry, with architecture options</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-num">IV</div>
+        <div class="toc-content">
+          <div class="toc-title">The Functions, Made Digital</div>
+          <div class="toc-sub">Seven core functions, mapped to working systems</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-num">V</div>
+        <div class="toc-content">
+          <div class="toc-title">The Citizen Layer</div>
+          <div class="toc-sub">How Citizens of the LoveWorld Kingdom become active in the work</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-num">VI</div>
+        <div class="toc-content">
+          <div class="toc-title">The Anchor Systems</div>
+          <div class="toc-sub">Where the Ministry's authority and revenue compound</div>
+        </div>
+      </div>
+      <div class="toc-item">
+        <div class="toc-num">VII</div>
+        <div class="toc-content">
+          <div class="toc-title">The Path Forward</div>
+          <div class="toc-sub">How a work of this scope unfolds</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ I. THE MANDATE ═══════════════ -->
+<section class="chapter dark">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">I</span> Chapter One · The Mandate</div>
+    <div class="chapter-kicker reveal">The spiritual frame</div>
+ 
+    <h2 class="chapter-title reveal">
+      The mandate began with a word. <em>Now it requires a system.</em>
+    </h2>
+ 
+    <div class="two-col">
+      <div class="reveal">
+        <p class="lede" style="margin-bottom:28px;">
+          The Executive Ministry of Food Technology was raised up to confront a present danger: the deliberate corruption of the global food supply by satanic systems and structures.
+        </p>
+        <p class="body" style="margin-bottom:18px;">
+          The mandate, as Highly Esteemed Pastor Tom Obiazi has put it, is to strategically provide safe and healthy food and make it available to the LoveWorld Kingdom and the whole world. Eleven functions follow from that mandate. They are not suggestions. They are the operating instructions for a Ministry that intends to win.
+        </p>
+        <p class="body">
+          We studied all eleven. This document gives its attention to the seven where our work as designers and builders matters most, translating them into systems that can be executed at scale, with the economic value the Ministry has been instructed to produce.
+        </p>
+      </div>
+ 
+      <div class="reveal">
+        <div class="pull-quote">
+          <blockquote>
+            "Through the preaching and teaching of the President of LoveWorld, the world has been alerted to the evil work of satan to destroy populations by using food technology."
+          </blockquote>
+          <cite>Highly Esteemed Pastor Tom Obiazi, on the founding of the Ministry</cite>
+        </div>
+ 
+        <div class="pull-quote">
+          <blockquote>
+            "Every problem comes along with its solution; the bigger the problem, the bigger the testimony."
+          </blockquote>
+          <cite>Reverend (Dr.) Chris Oyakhilome, D.Sc., D.Sc., D.D., President of the LoveWorld Kingdom</cite>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ II. DIRECT REQUEST ═══════════════ -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">II</span> Chapter Two · The New Structure</div>
+    <div class="chapter-kicker reveal">From Department to Ministry</div>
+ 
+    <h2 class="chapter-title reveal">
+      The greater <em>includes</em> the lesser.
+    </h2>
+ 
+    <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
+      The Loveworld Department of Agriculture takes its new place as a Directorate inside the Executive Ministry of Food Technology. The Ministry sits above it. The hierarchy below illustrates the shape: the Ministry as parent, the Directorates as operating arms with Agriculture among them, the Programs underneath, and a shared foundation of data and governance below it all.
+    </p>
+ 
+    <div class="diagram-frame reveal">
+      <div class="diagram-label">Diagram 01 · Ministry Hierarchy</div>
+      <svg class="diagram-svg" viewBox="0 0 1100 580" xmlns="http://www.w3.org/2000/svg" aria-labelledby="hierarchy-title">
+        <title id="hierarchy-title">Hierarchy of the Executive Ministry of Food Technology</title>
+ 
+        <!-- CEC -->
+        <g>
+          <rect x="430" y="20" width="240" height="50" rx="25" ry="25" fill="#0d1a12"/>
+          <text x="550" y="42" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="9" letter-spacing="2.4">OVERSIGHT</text>
+          <text x="550" y="60" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="17" font-weight="500">Highly Esteemed CEC</text>
+        </g>
+ 
+        <!-- Ministry -->
+        <g>
+          <rect x="340" y="115" width="420" height="80" rx="40" ry="40" fill="#0b4d2c"/>
+          <text x="550" y="142" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="10" letter-spacing="2.5">EXECUTIVE MINISTRY</text>
+          <text x="550" y="168" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="22" font-weight="500">Ministry of Food Technology</text>
+          <text x="550" y="185" text-anchor="middle" fill="#dbb868" font-family="Fraunces,serif" font-size="11" font-style="italic">Eleven Functions · One Mandate</text>
+        </g>
+ 
+        <!-- Directorates: focused = full color, others muted -->
+        <g>
+          <rect x="40" y="255" width="200" height="74" rx="37" ry="37" fill="#0b4d2c" stroke="#0b4d2c"/>
+          <text x="140" y="284" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">Awareness</text>
+          <text x="140" y="301" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">&amp; Sensitisation</text>
+          <text x="140" y="316" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="10">Directorate</text>
+        </g>
+        <g>
+          <rect x="260" y="255" width="200" height="74" rx="37" ry="37" fill="#c69a3c" stroke="#0d1a12"/>
+          <text x="360" y="284" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">Agriculture</text>
+          <text x="360" y="301" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">(LDA)</text>
+          <text x="360" y="316" text-anchor="middle" fill="#fbf8ee" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.2" font-weight="600">PRIMARY DIRECTORATE</text>
+        </g>
+        <g>
+          <rect x="480" y="255" width="200" height="74" rx="37" ry="37" fill="#0b4d2c" stroke="#0b4d2c"/>
+          <text x="580" y="284" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">Innovation</text>
+          <text x="580" y="301" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">&amp; Food Tech R&amp;D</text>
+          <text x="580" y="316" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="10">Directorate</text>
+        </g>
+        <g>
+          <rect x="700" y="255" width="200" height="74" rx="37" ry="37" fill="#0b4d2c" stroke="#0b4d2c"/>
+          <text x="800" y="284" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">Producer &amp; Farmer</text>
+          <text x="800" y="301" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="14" font-weight="500">Networks</text>
+          <text x="800" y="316" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="10">Directorate</text>
+        </g>
+        <g>
+          <rect x="920" y="255" width="140" height="74" rx="37" ry="37" fill="#eee6d0" stroke="rgba(13,26,18,.22)"/>
+          <text x="990" y="284" text-anchor="middle" fill="rgba(13,26,18,.55)" font-family="Fraunces,serif" font-size="14" font-weight="500">Funding &amp;</text>
+          <text x="990" y="301" text-anchor="middle" fill="rgba(13,26,18,.55)" font-family="Fraunces,serif" font-size="14" font-weight="500">Collaborations</text>
+          <text x="990" y="316" text-anchor="middle" fill="rgba(13,26,18,.4)" font-family="Manrope,sans-serif" font-size="10">Directorate</text>
+        </g>
+ 
+        <!-- Programs: focused = full, others muted -->
+        <g>
+          <rect x="50" y="395" width="180" height="46" rx="23" ry="23" fill="#f5efde" stroke="#3e9b4a" stroke-width="1.5"/>
+          <text x="140" y="418" text-anchor="middle" fill="#0d1a12" font-family="Manrope,sans-serif" font-size="11" font-weight="500">Farmer Portal</text>
+          <text x="140" y="432" text-anchor="middle" fill="#3e9b4a" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.4">PROGRAM</text>
+        </g>
+        <g>
+          <rect x="250" y="395" width="180" height="46" rx="23" ry="23" fill="#f5efde" stroke="#3e9b4a" stroke-width="1.5"/>
+          <text x="340" y="418" text-anchor="middle" fill="#0d1a12" font-family="Manrope,sans-serif" font-size="11" font-weight="500">Investor Pipeline</text>
+          <text x="340" y="432" text-anchor="middle" fill="#3e9b4a" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.4">PROGRAM</text>
+        </g>
+        <g>
+          <rect x="450" y="395" width="180" height="46" rx="23" ry="23" fill="#f5efde" stroke="#3e9b4a" stroke-width="1.5"/>
+          <text x="540" y="418" text-anchor="middle" fill="#0d1a12" font-family="Manrope,sans-serif" font-size="11" font-weight="500">Agri-Digest Engine</text>
+          <text x="540" y="432" text-anchor="middle" fill="#3e9b4a" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.4">PROGRAM</text>
+        </g>
+        <g>
+          <rect x="650" y="395" width="180" height="46" rx="23" ry="23" fill="#eee6d0" stroke="rgba(13,26,18,.18)"/>
+          <text x="740" y="418" text-anchor="middle" fill="rgba(13,26,18,.5)" font-family="Manrope,sans-serif" font-size="11" font-weight="500">Zone Command</text>
+          <text x="740" y="432" text-anchor="middle" fill="rgba(13,26,18,.38)" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.4">PROGRAM</text>
+        </g>
+        <g>
+          <rect x="850" y="395" width="180" height="46" rx="23" ry="23" fill="#f5efde" stroke="#3e9b4a" stroke-width="1.5"/>
+          <text x="940" y="418" text-anchor="middle" fill="#0d1a12" font-family="Manrope,sans-serif" font-size="11" font-weight="500">Confab Platform</text>
+          <text x="940" y="432" text-anchor="middle" fill="#3e9b4a" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.4">PROGRAM</text>
+        </g>
+ 
+        <!-- Foundation -->
+        <g>
+          <rect x="40" y="488" width="1020" height="32" rx="16" ry="16" fill="#063b20"/>
+          <text x="550" y="508" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="11" letter-spacing="2.6">FOUNDATION · Shared Data · Auth · Analytics · Governance</text>
+        </g>
+ 
+        <!-- Legend -->
+        <g>
+          <rect x="40" y="545" width="16" height="16" rx="8" ry="8" fill="#0b4d2c"/>
+          <text x="64" y="557" fill="rgba(13,26,18,.7)" font-family="Manrope,sans-serif" font-size="11">Focused on in this document</text>
+          <rect x="290" y="545" width="16" height="16" rx="8" ry="8" fill="#eee6d0" stroke="rgba(13,26,18,.22)"/>
+          <text x="314" y="557" fill="rgba(13,26,18,.7)" font-family="Manrope,sans-serif" font-size="11">Part of the Ministry, addressed elsewhere</text>
+          <rect x="610" y="545" width="16" height="16" rx="8" ry="8" fill="#c69a3c"/>
+          <text x="634" y="557" fill="rgba(13,26,18,.7)" font-family="Manrope,sans-serif" font-size="11">Primary Directorate (LDA)</text>
+        </g>
+ 
+        <!-- Connections -->
+        <line x1="550" y1="70" x2="550" y2="115" stroke="#0d1a12" stroke-width="1.5"/>
+        <path d="M 380,195 Q 250,225 140,255" stroke="#0b4d2c" stroke-width="1" fill="none"/>
+        <path d="M 470,195 L 360,255" stroke="#c69a3c" stroke-width="1.5" fill="none"/>
+        <path d="M 600,195 L 580,255" stroke="#0b4d2c" stroke-width="1" fill="none"/>
+        <path d="M 700,195 Q 750,225 800,255" stroke="#0b4d2c" stroke-width="1" fill="none"/>
+        <path d="M 750,195 Q 870,225 990,255" stroke="rgba(13,26,18,.25)" stroke-width="1" fill="none"/>
+ 
+        <line x1="220" y1="329" x2="140" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
+        <line x1="290" y1="329" x2="340" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
+        <line x1="360" y1="329" x2="540" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
+        <line x1="420" y1="329" x2="740" y2="395" stroke="rgba(13,26,18,.25)" stroke-width="1" fill="none"/>
+        <line x1="450" y1="329" x2="940" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
+      </svg>
+    </div>
+ 
+    <p class="body reveal" style="margin-top:32px;font-size:14.5px;color:rgba(13,26,18,.62);max-width:64ch;">
+      The diagram shows the whole Ministry. The boxes in green are the Directorates and programs this document gives its attention to, the seven functions where our work matters most. The rest are no less part of the Ministry, they simply sit outside what design and technology address first. Final naming and grouping rests with Ministry leadership and Highly Esteemed CEC.
+    </p>
+  </div>
+</section>
+ 
+<!-- ═══════════════ III. THE WEBSITE, SEEN ═══════════════ -->
+<section class="chapter cream">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">III</span> Chapter Three · The Website, Seen</div>
+    <div class="chapter-kicker reveal">What the Ministry looks like online</div>
+ 
+    <h2 class="chapter-title reveal">
+      Not described. <em>Shown.</em>
+    </h2>
+ 
+    <p class="showpiece-intro reveal">
+      The directive was to redesign the website so it carries the weight of the Ministry. So here it is, drawn out. Four of the pages that would anchor the new site, each shown on desktop and on the phone where most Citizens will meet it. These are design directions, a distinct identity built for the Ministry alone, meant to show the feel before a single line of the real thing is written.
+    </p>
+ 
+    <div class="mockups">
+ 
+      <!-- ═══ Mockup 1: Ministry Homepage ═══ -->
+      <div class="mockup-block reveal">
+        <div class="mockup-caption">
+          <div class="mc-num">i</div>
+          <div class="mc-text">
+            <h3>The Ministry <em>Homepage</em></h3>
+            <p>The first thing the world sees. It states the mandate at full scale, shows the Directorates moving, and makes clear this is a Ministry that spans the nations, not a department with a noticeboard.</p>
+          </div>
+        </div>
+        <div class="device-pair">
+ 
+          <!-- desktop -->
+          <div class="device-desktop mk-animate">
+            <div class="dchrome">
+              <div class="dchrome-dot" style="background:#e0685a"></div>
+              <div class="dchrome-dot" style="background:#e6b04a"></div>
+              <div class="dchrome-dot" style="background:#5cb368"></div>
+              <div class="dchrome-url">ministryoffoodtechnology.org</div>
+            </div>
+            <div class="dview">
+              <div class="mk">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> Food Technology Ministry</div>
+                  <div class="mk-navlinks"><span>Mandate</span><span>Directorates</span><span>The Index</span><span>Get Involved</span></div>
+                  <div class="mk-navcta">Take the Pledge</div>
+                </div>
+                <div class="mk-hero">
+                  <div class="mk-hero-inner">
+                    <div class="mk-hero-left">
+                      <div class="mk-hero-kicker">The Executive Ministry of Food Technology</div>
+                      <h1>Safe food for the <span class="ital">whole world.</span></h1>
+                      <p>Confronting the corruption of the global food supply with awareness, innovation, and the agricultural strength of the Kingdom.</p>
+                      <div class="mk-hero-actions">
+                        <div class="mk-btn-solid">Explore the Mandate</div>
+                        <div class="mk-btn-text">The Food Integrity Index</div>
+                      </div>
+                    </div>
+                    <div class="mk-hero-right">
+                      <div class="mk-hero-floatcard">
+                        <div class="fc-stat">200+</div>
+                        <div class="fc-label">Nations already within the Ministry's reach</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-ticker">
+                  <div class="tk-label">Directorates</div>
+                  <div class="tk-items"><span>Awareness &amp; Sensitisation</span><span>Agriculture · LDA</span><span>Innovation &amp; Food Tech</span><span>Producer &amp; Farmer Networks</span></div>
+                </div>
+                <div class="mk-editorial">
+                  <div class="mk-editorial-head">
+                    <div>
+                      <div class="mk-section-label">The Work</div>
+                      <h2>One mandate, carried many ways</h2>
+                    </div>
+                    <div class="mk-pagenum">01 / 04</div>
+                  </div>
+                  <div class="mk-3col">
+                    <div class="mk-col">
+                      <div class="mk-col-ico">α</div>
+                      <h4>Sensitise</h4>
+                      <p>Alert the world to corrupted food technology, in the languages Citizens read.</p>
+                    </div>
+                    <div class="mk-col">
+                      <div class="mk-col-ico">β</div>
+                      <h4>Equip</h4>
+                      <p>Strengthen the farmers and producers who share the LoveWorld food vision.</p>
+                    </div>
+                    <div class="mk-col">
+                      <div class="mk-col-ico">γ</div>
+                      <h4>Innovate</h4>
+                      <p>Develop safe food technology and exchange it for profitable value.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+          <!-- phone -->
+          <div class="device-phone mk-animate d1">
+            <div class="pview">
+              <div class="mk">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> FTM</div>
+                  <div class="mk-navcta">Pledge</div>
+                </div>
+                <div class="mk-hero">
+                  <div class="mk-hero-inner">
+                    <div class="mk-hero-left">
+                      <div class="mk-hero-kicker">Ministry of Food Technology</div>
+                      <h1>Safe food for the <span class="ital">whole world.</span></h1>
+                      <p>Confronting the corruption of the global food supply.</p>
+                      <div class="mk-hero-actions">
+                        <div class="mk-btn-solid">Explore</div>
+                      </div>
+                    </div>
+                    <div class="mk-hero-right">
+                      <div class="mk-hero-floatcard">
+                        <div class="fc-stat">200+</div>
+                        <div class="fc-label">Nations in reach</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-ticker">
+                  <div class="tk-label">Directorates</div>
+                  <div class="tk-items"><span>Awareness</span><span>Agriculture</span></div>
+                </div>
+                <div class="mk-editorial">
+                  <div class="mk-editorial-head">
+                    <div>
+                      <div class="mk-section-label">The Work</div>
+                      <h2>One mandate, many ways</h2>
+                    </div>
+                  </div>
+                  <div class="mk-3col">
+                    <div class="mk-col">
+                      <div class="mk-col-ico">α</div>
+                      <h4>Sensitise</h4>
+                      <p>Alert the world to corrupted food technology.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+        </div>
+      </div>
+ 
+      <!-- ═══ Mockup 2: Directorate Page ═══ -->
+      <div class="mockup-block reveal">
+        <div class="mockup-caption">
+          <div class="mc-num">ii</div>
+          <div class="mc-text">
+            <h3>A <em>Directorate</em> Page</h3>
+            <p>Each Directorate carries its own identity inside the Ministry system. Shown here: Agriculture, the Primary Directorate, holding the existing LDA tagline forward into its new home.</p>
+          </div>
+        </div>
+        <div class="device-pair">
+ 
+          <div class="device-desktop mk-animate">
+            <div class="dchrome">
+              <div class="dchrome-dot" style="background:#e0685a"></div>
+              <div class="dchrome-dot" style="background:#e6b04a"></div>
+              <div class="dchrome-dot" style="background:#5cb368"></div>
+              <div class="dchrome-url">ministryoffoodtechnology.org/agriculture</div>
+            </div>
+            <div class="dview">
+              <div class="mk">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> Food Technology Ministry</div>
+                  <div class="mk-navlinks"><span>Mandate</span><span>Directorates</span><span>The Index</span><span>Get Involved</span></div>
+                  <div class="mk-navcta">Take the Pledge</div>
+                </div>
+                <div class="mk-dir-hero">
+                  <div class="mk-crumb">Ministry of Food Technology <span>/ Agriculture Directorate</span></div>
+                  <h1>The Agriculture <span class="ital">Directorate</span></h1>
+                  <p>Formerly the Loveworld Department of Agriculture. The Primary Directorate of the Ministry, equipping farmers across the Kingdom and beyond.</p>
+                  <div class="mk-dir-tag">Pure Food · Healthy People · Thriving Planet</div>
+                </div>
+                <div class="mk-dir-body">
+                  <div class="mk-editorial-head">
+                    <div>
+                      <div class="mk-section-label">Programs</div>
+                      <h2>What this Directorate runs</h2>
+                    </div>
+                    <div class="mk-pagenum">02 / 04</div>
+                  </div>
+                  <div class="mk-prog-list">
+                    <div class="mk-prog">
+                      <div class="mk-prog-idx">i</div>
+                      <div class="mk-prog-main">
+                        <h4>Farmer Portal</h4>
+                        <p>Profiling, resources, and zone support for every farmer in the network.</p>
+                      </div>
+                      <div class="mk-prog-arrow">→</div>
+                    </div>
+                    <div class="mk-prog">
+                      <div class="mk-prog-idx">ii</div>
+                      <div class="mk-prog-main">
+                        <h4>Agri-Digest</h4>
+                        <p>The Directorate's publication, now a living archive rather than a download.</p>
+                      </div>
+                      <div class="mk-prog-arrow">→</div>
+                    </div>
+                    <div class="mk-prog">
+                      <div class="mk-prog-idx">iii</div>
+                      <div class="mk-prog-main">
+                        <h4>The Confab</h4>
+                        <p>The annual gathering, elevated to a Ministry-level event with global reach.</p>
+                      </div>
+                      <div class="mk-prog-arrow">→</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="device-phone mk-animate d1">
+            <div class="pview">
+              <div class="mk">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> FTM</div>
+                  <div class="mk-navcta">Pledge</div>
+                </div>
+                <div class="mk-dir-hero">
+                  <div class="mk-crumb">Ministry <span>/ Agriculture</span></div>
+                  <h1>The Agriculture <span class="ital">Directorate</span></h1>
+                  <p>The Primary Directorate of the Ministry, equipping farmers across the Kingdom.</p>
+                  <div class="mk-dir-tag">Pure Food · Healthy People · Thriving Planet</div>
+                </div>
+                <div class="mk-dir-body">
+                  <div class="mk-editorial-head">
+                    <div>
+                      <div class="mk-section-label">Programs</div>
+                      <h2>What it runs</h2>
+                    </div>
+                  </div>
+                  <div class="mk-prog-list">
+                    <div class="mk-prog">
+                      <div class="mk-prog-idx">i</div>
+                      <div class="mk-prog-main">
+                        <h4>Farmer Portal</h4>
+                        <p>Profiling and zone support for every farmer.</p>
+                      </div>
+                      <div class="mk-prog-arrow">→</div>
+                    </div>
+                    <div class="mk-prog">
+                      <div class="mk-prog-idx">ii</div>
+                      <div class="mk-prog-main">
+                        <h4>Agri-Digest</h4>
+                        <p>The publication, now a living archive.</p>
+                      </div>
+                      <div class="mk-prog-arrow">→</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+        </div>
+      </div>
+ 
+      <!-- ═══ Mockup 3: Citizen Page ═══ -->
+      <div class="mockup-block reveal">
+        <div class="mockup-caption">
+          <div class="mc-num">iii</div>
+          <div class="mc-text">
+            <h3>The <em>Citizen</em> Page</h3>
+            <p>Where a Citizen of the LoveWorld Kingdom goes from reading to doing. The Watchmen Network, the Pledge, Local Champions, all in one place, with the movement's momentum shown live.</p>
+          </div>
+        </div>
+        <div class="device-pair">
+ 
+          <div class="device-desktop mk-animate">
+            <div class="dchrome">
+              <div class="dchrome-dot" style="background:#e0685a"></div>
+              <div class="dchrome-dot" style="background:#e6b04a"></div>
+              <div class="dchrome-dot" style="background:#5cb368"></div>
+              <div class="dchrome-url">ministryoffoodtechnology.org/get-involved</div>
+            </div>
+            <div class="dview">
+              <div class="mk">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> Food Technology Ministry</div>
+                  <div class="mk-navlinks"><span>Mandate</span><span>Directorates</span><span>The Index</span><span>Get Involved</span></div>
+                  <div class="mk-navcta">Take the Pledge</div>
+                </div>
+                <div class="mk-cit-hero">
+                  <div class="mk-cit-hero-content">
+                    <div class="mk-hero-kicker">For Every Citizen of the LoveWorld Kingdom</div>
+                    <h1>The Ministry is <span class="ital">not for spectators.</span></h1>
+                    <p>Five ways to move from reading about safe food to standing for it, in your own city, on your own street.</p>
+                    <div class="mk-cit-counter">
+                      <div class="cc-item"><div class="cc-num">38,400</div><div class="cc-lbl">Pledges taken</div></div>
+                      <div class="cc-item"><div class="cc-num">1,950</div><div class="cc-lbl">Local Champions</div></div>
+                      <div class="cc-item"><div class="cc-num">112</div><div class="cc-lbl">Nations active</div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-cit-body">
+                  <div class="mk-editorial-head">
+                    <div>
+                      <div class="mk-section-label">Ways to Serve</div>
+                      <h2>Pick where you stand</h2>
+                    </div>
+                    <div class="mk-pagenum">03 / 04</div>
+                  </div>
+                  <div class="mk-cit-grid">
+                    <div class="mk-cit-card">
+                      <div class="cit-glyph">α</div>
+                      <h4>The Watchmen Network</h4>
+                      <p>Scan and report a food product. Your report feeds the Index.</p>
+                    </div>
+                    <div class="mk-cit-card">
+                      <div class="cit-glyph">β</div>
+                      <h4>The Pledge &amp; Profile</h4>
+                      <p>Take the pledge, receive a profile and a place in the movement.</p>
+                    </div>
+                    <div class="mk-cit-card">
+                      <div class="cit-glyph">γ</div>
+                      <h4>Local Champions</h4>
+                      <p>Be trained and recognised to lead the work in your city.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="device-phone mk-animate d1">
+            <div class="pview">
+              <div class="mk">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> FTM</div>
+                  <div class="mk-navcta">Pledge</div>
+                </div>
+                <div class="mk-cit-hero">
+                  <div class="mk-cit-hero-content">
+                    <div class="mk-hero-kicker">For Every Citizen</div>
+                    <h1>Not for <span class="ital">spectators.</span></h1>
+                    <p>Five ways to stand for safe food in your own city.</p>
+                    <div class="mk-cit-counter">
+                      <div class="cc-item"><div class="cc-num">38,400</div><div class="cc-lbl">Pledges</div></div>
+                      <div class="cc-item"><div class="cc-num">112</div><div class="cc-lbl">Nations</div></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-cit-body">
+                  <div class="mk-editorial-head">
+                    <div>
+                      <div class="mk-section-label">Ways to Serve</div>
+                      <h2>Pick where you stand</h2>
+                    </div>
+                  </div>
+                  <div class="mk-cit-grid">
+                    <div class="mk-cit-card">
+                      <div class="cit-glyph">α</div>
+                      <h4>The Watchmen Network</h4>
+                      <p>Scan and report a food product. Your report feeds the Index.</p>
+                    </div>
+                    <div class="mk-cit-card">
+                      <div class="cit-glyph">β</div>
+                      <h4>The Pledge &amp; Profile</h4>
+                      <p>Take the pledge, receive a place in the movement.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+        </div>
+      </div>
+ 
+      <!-- ═══ Mockup 4: The Food Integrity Index — CENTERPIECE ═══ -->
+      <div class="mockup-block reveal">
+        <div class="mockup-caption">
+          <div class="mc-num">iv</div>
+          <div class="mc-text">
+            <h3>The Global Food Integrity <em>Index</em></h3>
+            <p>The Ministry's public authority, and the centrepiece of the whole platform. A Citizen searches any product and sees where it stands. The integrity gauge and the live distribution turn the Ministry's verdict into something the eye understands in a second.</p>
+          </div>
+        </div>
+        <div class="device-pair">
+ 
+          <div class="device-desktop mk-animate">
+            <div class="dchrome">
+              <div class="dchrome-dot" style="background:#e0685a"></div>
+              <div class="dchrome-dot" style="background:#e6b04a"></div>
+              <div class="dchrome-dot" style="background:#5cb368"></div>
+              <div class="dchrome-url">ministryoffoodtechnology.org/index</div>
+            </div>
+            <div class="dview">
+              <div class="mk mk-index">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> Food Technology Ministry</div>
+                  <div class="mk-navlinks"><span>Mandate</span><span>Directorates</span><span>The Index</span><span>Get Involved</span></div>
+                  <div class="mk-navcta">Take the Pledge</div>
+                </div>
+                <div class="mk-index-hero">
+                  <div class="mk-index-hero-content">
+                    <div class="mk-hero-kicker">The Global Food Integrity Index</div>
+                    <h1>Search anything. <span class="ital">See where it stands.</span></h1>
+                    <div class="mk-index-search">
+                      <div class="mk-mag"></div>
+                      Search a product, ingredient, or producer
+                      <div class="mk-search-cta">Search</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-dataviz">
+                  <div class="mk-dataviz-top">
+                    <h3>The Index at a glance</h3>
+                    <div class="dv-meta">42,800 entries · updated daily</div>
+                  </div>
+                  <div class="mk-dataviz-main">
+                    <div class="dv-gauge">
+                      <svg viewBox="0 0 120 120" aria-label="Integrity score 68 percent">
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(13,26,18,.08)" stroke-width="13"/>
+                        <circle class="dv-gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#0b4d2c" stroke-width="13" stroke-linecap="round" style="--arc-len:314; --arc-off:100;"/>
+                      </svg>
+                      <div class="dv-gauge-center">
+                        <div class="g-num">68</div>
+                        <div class="g-lbl">Integrity Score</div>
+                      </div>
+                    </div>
+                    <div class="dv-bars">
+                      <div class="dv-bar-row safe">
+                        <div class="dv-bar-head">
+                          <div class="dv-cat">Verified Safe</div>
+                          <div class="dv-val">28,900 · 67.5%</div>
+                        </div>
+                        <div class="dv-bar-track"><div class="dv-bar-fill" style="width:67.5%"></div></div>
+                      </div>
+                      <div class="dv-bar-row review">
+                        <div class="dv-bar-head">
+                          <div class="dv-cat">In Review</div>
+                          <div class="dv-val">9,400 · 22%</div>
+                        </div>
+                        <div class="dv-bar-track"><div class="dv-bar-fill" style="width:22%"></div></div>
+                      </div>
+                      <div class="dv-bar-row flagged">
+                        <div class="dv-bar-head">
+                          <div class="dv-cat">Flagged</div>
+                          <div class="dv-val">4,500 · 10.5%</div>
+                        </div>
+                        <div class="dv-bar-track"><div class="dv-bar-fill" style="width:10.5%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-index-results">
+                  <div class="mk-section-label">Recently Reviewed</div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Stoneground Maize Flour</div>
+                      <div class="r-detail">Whole grain · 3 verified producers</div>
+                    </div>
+                    <div class="mk-verdict safe">Verified Safe</div>
+                  </div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Industrial Bread Improver 40X</div>
+                      <div class="r-detail">Additive blend · awaiting analysis</div>
+                    </div>
+                    <div class="mk-verdict review">In Review</div>
+                  </div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Synthetic Growth Concentrate</div>
+                      <div class="r-detail">Livestock additive</div>
+                    </div>
+                    <div class="mk-verdict flagged">Flagged</div>
+                  </div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Cold-Pressed Groundnut Oil</div>
+                      <div class="r-detail">Single origin · 7 verified producers</div>
+                    </div>
+                    <div class="mk-verdict safe">Verified Safe</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+          <div class="device-phone mk-animate d1">
+            <div class="pview">
+              <div class="mk mk-index">
+                <div class="mk-nav">
+                  <div class="mk-wordmark"><span class="mk-glyph">F</span> FTM</div>
+                  <div class="mk-navcta">Pledge</div>
+                </div>
+                <div class="mk-index-hero">
+                  <div class="mk-index-hero-content">
+                    <div class="mk-hero-kicker">Food Integrity Index</div>
+                    <h1>Search anything. <span class="ital">See where it stands.</span></h1>
+                    <div class="mk-index-search">
+                      <div class="mk-mag"></div>
+                      Search a product or producer
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-dataviz">
+                  <div class="mk-dataviz-top">
+                    <h3>At a glance</h3>
+                    <div class="dv-meta">42,800 entries</div>
+                  </div>
+                  <div class="mk-dataviz-main">
+                    <div class="dv-gauge">
+                      <svg viewBox="0 0 120 120" aria-label="Integrity score 68 percent">
+                        <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(13,26,18,.08)" stroke-width="13"/>
+                        <circle class="dv-gauge-arc" cx="60" cy="60" r="50" fill="none" stroke="#0b4d2c" stroke-width="13" stroke-linecap="round" style="--arc-len:314; --arc-off:100;"/>
+                      </svg>
+                      <div class="dv-gauge-center">
+                        <div class="g-num">68</div>
+                        <div class="g-lbl">Integrity</div>
+                      </div>
+                    </div>
+                    <div class="dv-bars">
+                      <div class="dv-bar-row safe">
+                        <div class="dv-bar-head">
+                          <div class="dv-cat">Verified Safe</div>
+                          <div class="dv-val">67.5%</div>
+                        </div>
+                        <div class="dv-bar-track"><div class="dv-bar-fill" style="width:67.5%"></div></div>
+                      </div>
+                      <div class="dv-bar-row review">
+                        <div class="dv-bar-head">
+                          <div class="dv-cat">In Review</div>
+                          <div class="dv-val">22%</div>
+                        </div>
+                        <div class="dv-bar-track"><div class="dv-bar-fill" style="width:22%"></div></div>
+                      </div>
+                      <div class="dv-bar-row flagged">
+                        <div class="dv-bar-head">
+                          <div class="dv-cat">Flagged</div>
+                          <div class="dv-val">10.5%</div>
+                        </div>
+                        <div class="dv-bar-track"><div class="dv-bar-fill" style="width:10.5%"></div></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mk-index-results">
+                  <div class="mk-section-label">Recently Reviewed</div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Stoneground Maize Flour</div>
+                      <div class="r-detail">Whole grain · 3 producers</div>
+                    </div>
+                    <div class="mk-verdict safe">Safe</div>
+                  </div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Bread Improver 40X</div>
+                      <div class="r-detail">Additive blend</div>
+                    </div>
+                    <div class="mk-verdict review">Review</div>
+                  </div>
+                  <div class="mk-result">
+                    <div class="mk-result-thumb"></div>
+                    <div class="mk-result-main">
+                      <div class="r-name">Growth Concentrate</div>
+                      <div class="r-detail">Livestock additive</div>
+                    </div>
+                    <div class="mk-verdict flagged">Flagged</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+ 
+        </div>
+      </div>
+ 
+    </div>
+ 
+    <!-- Demoted architecture options -->
+    <div class="arch-divider reveal">
+      <div class="ad-label">One Decision Behind the Design</div>
+      <h3>Three ways to <em>structure</em> it. The decision is yours.</h3>
+      <p class="ad-intro">
+        The pages above can be built under any of three architectures. The choice is presentational, not structural. The systems behind the site stay the same whichever way the Ministry goes.
+      </p>
+    </div>
+ 
+    <div class="options-row">
+ 
+      <div class="opt reveal">
+        <div class="opt-num">Option 01</div>
+        <h3>Single <em>unified</em> site</h3>
+        <p class="brief">One domain, with each Directorate as a section within it. Everything under one roof.</p>
+        <span class="pros-label">Strengths</span>
+        <ul class="pros">
+          <li>Simpler to launch and govern</li>
+          <li>One brand voice throughout</li>
+          <li>The most direct reading of the directive</li>
+        </ul>
+        <span class="cons-label">Tradeoffs</span>
+        <ul class="cons">
+          <li>loveworldagric.org redirects into the new structure</li>
+          <li>Homepage can crowd as Directorates grow</li>
+        </ul>
+      </div>
+ 
+      <div class="opt reveal">
+        <div class="opt-num">Option 02</div>
+        <h3>Federated <em>ecosystem</em></h3>
+        <p class="brief">A flagship Ministry site, with each Directorate on its own site under a shared identity.</p>
+        <span class="pros-label">Strengths</span>
+        <ul class="pros">
+          <li>Each Directorate keeps full identity</li>
+          <li>The LDA domain and history are preserved</li>
+          <li>Scales cleanly as Directorates are added</li>
+        </ul>
+        <span class="cons-label">Tradeoffs</span>
+        <ul class="cons">
+          <li>More platform discipline required</li>
+          <li>Slightly longer initial setup</li>
+        </ul>
+      </div>
+ 
+      <div class="opt reveal">
+        <div class="opt-num">Option 03</div>
+        <h3>Hybrid <em>satellite</em></h3>
+        <p class="brief">One Ministry site, with LDA alone keeping loveworldagric.org as a satellite.</p>
+        <span class="pros-label">Strengths</span>
+        <ul class="pros">
+          <li>Preserves LDA's existing identity</li>
+          <li>Keeps the Ministry site focused</li>
+        </ul>
+        <span class="cons-label">Tradeoffs</span>
+        <ul class="cons">
+          <li>Uneven precedent for future Directorates</li>
+          <li>Two governance models in one Ministry</li>
+        </ul>
+      </div>
+ 
+    </div>
+ 
+    <p class="body reveal" style="margin-top:40px;font-size:16px;line-height:1.7;max-width:62ch;">
+      DOTxLabs is ready to build any of the three. The recommendation, when the time comes, will follow from the conversation about how the Ministry intends to grow.
+    </p>
+  </div>
+</section>
+<!-- ═══════════════ IV. FUNCTIONS MADE DIGITAL ═══════════════ -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">IV</span> Chapter Four · The Functions, Made Digital</div>
+    <div class="chapter-kicker reveal">Where the mandate becomes operational</div>
+ 
+    <h2 class="chapter-title reveal">
+      Seven of the Ministry's functions, <em>made into working systems.</em>
+    </h2>
+ 
+    <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
+      We studied all eleven functions. The seven below are where design, technology, and growth carry the most weight, and where DOTxLabs can serve the Ministry directly. Each is shown as something buildable. The deeper mechanics stay for the working sessions, where they belong.
+    </p>
+ 
+    <div class="functions-grid">
+ 
+      <div class="func reveal">
+        <div class="func-head"><div class="func-num">01</div><div class="func-cat">Awareness · Public</div></div>
+        <h4>Global <em>Awareness Engine</em></h4>
+        <p>To sensitise the world to corrupted food technology, the Ministry needs a content engine, not a campaign. The Kingdom already speaks to billions through Rhapsody, KingsChat, and LoveWorld Networks. This turns that voice toward the food mandate, continuously, in the languages Citizens actually read. It is the kind of system that needs a hand on it over time, not a launch and a goodbye.</p>
+        <ul class="systems">
+          <li>Content production in every Kingdom language</li>
+          <li>Distribution across every channel the Kingdom holds</li>
+          <li>A clear view of what is landing, nation by nation</li>
+        </ul>
+      </div>
+ 
+      <div class="func reveal">
+        <div class="func-head"><div class="func-num">03</div><div class="func-cat">Data · Producers</div></div>
+        <h4>Safe Producer <em>Database</em></h4>
+        <p>A global, vetted record of safe food technology producers and distributors. The Ministry becomes the authoritative reference for who is safe, what they produce, and where to find them.</p>
+        <ul class="systems">
+          <li>A vetted, verified producer record</li>
+          <li>A public directory the world can search</li>
+          <li>Introductions, made under Ministry trust</li>
+        </ul>
+      </div>
+ 
+      <div class="func reveal">
+        <div class="func-head"><div class="func-num">04</div><div class="func-cat">Innovation · IP</div></div>
+        <h4>Food Tech <em>Innovation Exchange</em></h4>
+        <p>The Ministry's innovation arm. Safe food technologies developed inside the LoveWorld Kingdom are licensed to qualified producers worldwide, and the Ministry takes a share on every exchange. One of the two anchor systems, shown more fully in chapter six.</p>
+        <ul class="systems">
+          <li>A curated catalogue of Ministry-held innovation</li>
+          <li>Licensing that returns value with every deal</li>
+          <li>A vetted circle of qualified licensees</li>
+        </ul>
+      </div>
+ 
+      <div class="func reveal">
+        <div class="func-head"><div class="func-num">05</div><div class="func-cat">Capital · Producers</div></div>
+        <h4>Producer <em>Funding Network</em></h4>
+        <p>Collaborative funding for food technology producers within the Kingdom and aligned partners. The same backbone serves farmer funding too, so one capital network covers both, all under Ministry oversight.</p>
+        <ul class="systems">
+          <li>A registry of aligned capital partners</li>
+          <li>A confidential space for live opportunities</li>
+          <li>Oversight and reporting for Ministry leadership</li>
+        </ul>
+      </div>
+ 
+      <div class="func reveal">
+        <div class="func-head"><div class="func-num">06</div><div class="func-cat">Data · Farmers</div></div>
+        <h4>Global <em>Farmer Registry</em></h4>
+        <p>A record of farmers across the Kingdom and beyond who share in the LoveWorld food vision. Profiled, organised by zone, ready to be served by every other function of the Ministry. The existing LDA farmer profiling is the foundation it builds on.</p>
+        <ul class="systems">
+          <li>Onboarding built for the farmer's phone</li>
+          <li>Organised by zone, ready for activation</li>
+          <li>A personal home for every farmer in the network</li>
+        </ul>
+      </div>
+ 
+      <div class="func reveal">
+        <div class="func-head"><div class="func-num">09</div><div class="func-cat">Structure · LDA</div></div>
+        <h4>Agriculture as <em>Primary Directorate</em></h4>
+        <p>LDA continues its work. Farmer profiling, investor onboarding, the Confab, Agri-Digest, the ministry zones, all of it now housed inside the larger Ministry and drawing on its shared strength. The tagline "Pure Food. Healthy People. Thriving Planet." stays. Nothing of value is lost.</p>
+        <ul class="systems">
+          <li>Every existing LDA program preserved</li>
+          <li>loveworldagric.org continues in its new place</li>
+          <li>The Confab, elevated to a Ministry event</li>
+        </ul>
+      </div>
+ 
+      <div class="func reveal" style="background:linear-gradient(180deg, rgba(198,154,60,.07), var(--cream));">
+        <div class="func-head"><div class="func-num">11</div><div class="func-cat" style="color:var(--gold)">Economic · Mandatory</div></div>
+        <h4>Economic <em>Value, by Design</em></h4>
+        <p>Every collaborative effort is to produce economic value to the Ministry. This is a design constraint, not a wish. So it is built into every function above. The Innovation Exchange collects its share. The Funding Network earns on the deals it makes. Agri-Digest and the LDA Academy carry subscription revenue. The Confab becomes a revenue event. The Ministry funds itself by doing its work.</p>
+        <ul class="systems">
+          <li>Revenue designed into each system, not added later</li>
+          <li>Many small returns, compounding into one Treasury</li>
+          <li>Growth that pays for the next stage of growth</li>
+        </ul>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ V. CITIZEN LAYER ═══════════════ -->
+<section class="chapter forest">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">V</span> Chapter Five · The Citizen Layer</div>
+    <div class="chapter-kicker reveal">How Citizens of the LoveWorld Kingdom become active</div>
+ 
+    <h2 class="chapter-title reveal">
+      A website carries information. A <em>movement</em> carries Citizens.
+    </h2>
+ 
+    <p class="body reveal" style="font-size:17.5px;line-height:1.65;max-width:64ch;">
+      The Ministry is not for spectators. Citizens of the LoveWorld Kingdom are already engaged in worship, evangelism, and prayer across every continent. The Ministry of Food Technology gives them a way to participate in food sovereignty too. What follows are five systems that turn readers into contributors.
+    </p>
+ 
+    <div class="citizen-grid">
+ 
+      <div class="citizen-card reveal">
+        <div class="citizen-icon">α</div>
+        <h4>The <em>Watchmen</em> Network</h4>
+        <p>Every Citizen can scan and report a food product they encounter. Their reports feed the Global Food Integrity Index. They become contributors to the work, not consumers of it.</p>
+      </div>
+ 
+      <div class="citizen-card reveal">
+        <div class="citizen-icon">β</div>
+        <h4>The <em>Pledge</em> &amp; Profile</h4>
+        <p>Citizens take the "Everyone a Farmer" pledge and receive a Ministry profile, dashboard, and recognition badges. Their participation becomes visible, trackable, and celebrated within the Kingdom.</p>
+      </div>
+ 
+      <div class="citizen-card reveal">
+        <div class="citizen-icon">γ</div>
+        <h4>Local <em>Champions</em></h4>
+        <p>Citizens apply to become Ministry Local Champions in their city, get trained, and lead awareness gatherings. They are recognised on the Ministry website and through KingsChat as official representatives of the work.</p>
+      </div>
+ 
+      <div class="citizen-card reveal">
+        <div class="citizen-icon">δ</div>
+        <h4>Global <em>Mission Days</em></h4>
+        <p>Coordinated worldwide actions on specific days. Audit your pantry. Plant one seed. Share one warning. Live counters show global Citizen participation in real time across every nation.</p>
+      </div>
+ 
+      <div class="citizen-card reveal">
+        <div class="citizen-icon">ε</div>
+        <h4>The Daily <em>Food Vision Word</em></h4>
+        <p>A short daily devotional drawing on the teachings of the President of the LoveWorld Kingdom regarding food, health, and divine sovereignty. Subscribable through the Ministry. A habit channel that compounds over time.</p>
+      </div>
+ 
+    </div>
+ 
+    <p class="body reveal" style="margin-top:56px;font-size:16px;line-height:1.7;max-width:62ch;">
+      Each system gives the Ministry something to act on, and each Citizen who joins becomes part of a network the Ministry can reach. The information runs both ways: the Ministry equips the Citizen, the Citizen equips the Ministry. None of this works as a one-time launch. It is the kind of thing that grows, or quietly dies, depending on whether someone keeps tending it.
+    </p>
+  </div>
+</section>
+ 
+<!-- ═══════════════ VI. ANCHOR SYSTEMS ═══════════════ -->
+<section class="chapter dark">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">VI</span> Chapter Six · The Anchor Systems</div>
+    <div class="chapter-kicker reveal">Where the Ministry's authority and revenue compound</div>
+ 
+    <h2 class="chapter-title reveal">
+      Two systems do <em>uneven amounts of work.</em>
+    </h2>
+ 
+    <p class="body reveal" style="font-size:17.5px;line-height:1.65;max-width:64ch;">
+      Across the Ministry's functions, two systems carry more than their share. One establishes the Ministry's public authority on food integrity worldwide. The other turns the Ministry's innovation into recurring revenue. They reinforce each other. The first creates the trust. The second turns it to account.
+    </p>
+ 
+    <div class="anchors-stack">
+      <div class="anchor reveal">
+        <div class="anchor-side">
+          <div class="anchor-tag">Anchor System 01 · Public</div>
+          <h3>The Global <em>Food Integrity Index</em></h3>
+          <div class="anchor-fn">Serves Functions 01 &amp; 03 · Awareness · Producer Data</div>
+        </div>
+        <div class="anchor-body">
+          <p>A public reference that classifies food products, ingredients, producers, and technologies on a scale from <strong>verified safe</strong> to <strong>known corrupted</strong>. Citizens search any product or brand and see where it stands. Producers apply for verification. Journalists, researchers, and other Ministries cite the Index as the source. Because the Kingdom already spans the nations, it opens with a worldwide audience already in place.</p>
+          <ul>
+            <li>A clear, trusted verdict on any product a Citizen searches</li>
+            <li>A verification standing that safe producers want to hold</li>
+            <li>A reference others cite, which compounds the Ministry's authority</li>
+          </ul>
+          <p class="impact">→ The Ministry becomes the global reference</p>
+        </div>
+      </div>
+ 
+      <div class="anchor reveal">
+        <div class="anchor-side">
+          <div class="anchor-tag">Anchor System 02 · Private</div>
+          <h3>The Food Tech <em>Innovation Exchange</em></h3>
+          <div class="anchor-fn">Serves Functions 04 &amp; 11 · Innovation · Mandatory Economic Value</div>
+        </div>
+        <div class="anchor-body">
+          <p>A private, vetted exchange where safe food technology developed inside the LoveWorld Kingdom is licensed to qualified producers worldwide. The Ministry curates what is offered, decides who qualifies, and earns a share on every exchange. This is where the Ministry's innovation pays back over time.</p>
+          <ul>
+            <li>A curated catalogue of what the Ministry holds</li>
+            <li>A vetted circle of producers cleared to license it</li>
+            <li>Revenue on every deal, visible to Ministry leadership</li>
+          </ul>
+          <p class="impact">→ Recurring income that funds the rest of the mandate</p>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="pull-quote reveal" style="margin-top:64px;max-width:60ch;">
+      <blockquote>
+        "We have to challenge ourselves and be innovative so as to change the world. Get to this level of thinking. No small dreams, do big things!"
+      </blockquote>
+      <cite>Reverend (Dr.) Chris Oyakhilome, D.Sc., D.Sc., D.D., President of the LoveWorld Kingdom</cite>
+    </div>
+  </div>
+</section>
+ 
+<!-- ═══════════════ VII. THE PATH FORWARD ═══════════════ -->
+<section class="chapter cream">
+  <div class="wrap">
+    <div class="chapter-tag reveal"><span class="roman">VII</span> Chapter Seven · The Path Forward</div>
+    <div class="chapter-kicker reveal">How a work of this scope unfolds</div>
+ 
+    <h2 class="chapter-title reveal">
+      A work of this scope <em>unfolds in phases.</em>
+    </h2>
+ 
+    <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
+      Nothing of this magnitude is built in a single push. A foundation first. Then the Citizen Layer that activates the Kingdom. Then the anchor systems that establish authority and revenue. Then the Operating System that coordinates the whole. And past the build, the part that matters most: keeping it growing.
+    </p>
+ 
+    <div class="phases-row">
+      <div class="phase reveal">
+        <div class="phase-num">1</div>
+        <h4>The <em>Foundation</em></h4>
+        <p>The Ministry brand and flagship site. The LDA refresh in its new place as Primary Directorate. The shared ground everything else is built on.</p>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-num">2</div>
+        <h4>Citizen <em>Activation</em></h4>
+        <p>The Watchmen Network, the Pledge, Local Champions, Mission Days, the Daily Word. The systems that turn the Kingdom into a movement.</p>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-num">3</div>
+        <h4>Anchor <em>Systems</em></h4>
+        <p>The Global Food Integrity Index goes live. The Innovation Exchange opens. The Ministry's authority and its revenue come online together.</p>
+      </div>
+      <div class="phase reveal">
+        <div class="phase-num">4</div>
+        <h4>Ministry <em>Operating System</em></h4>
+        <p>The Funding Network, the oversight dashboards, the inter-Ministry connections. The whole Ministry, coordinated from one place.</p>
+      </div>
+    </div>
+ 
+    <div class="growth-note reveal">
+      <div class="growth-note-label">And then, the long work</div>
+      <p>
+        A platform like this is not finished when it launches. It is fed. The awareness has to keep reaching. The Citizen systems have to keep drawing people in. The Index has to keep earning its authority. The best version of this is a standing relationship, where the people who built it stay close enough to help it grow, year after year. That is the work we want.
+      </p>
+    </div>
+ 
+    <p class="partner-line reveal">
+      This is the work DOTxLabs is built for.
+    </p>
+  </div>
+</section>
+ 
+<!-- ═══════════════ CLOSING ═══════════════ -->
+<section class="closing">
+  <div class="wrap">
+    <p class="closing-quote reveal">
+      The mandate is already <em>finished.</em> The architecture has simply been <em>waiting for its moment.</em>
+    </p>
+ 
+    <div class="signoff reveal">
+      <div class="name">
+        DOT — <em>David Oluwatomisin Ajai</em>
+        <span>Founder · DOTxLabs</span>
+      </div>
+      <div class="contact">
+        david@dotxlabs.com<br>
+        +1 647 460 3641 &nbsp;·&nbsp; +234 4100 8347<br>
+        KingsChat: kdot.aj &nbsp;·&nbsp; www.dotxlabs.com
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<script>
+  document.documentElement.classList.add('js');
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if(e.isIntersecting){
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  els.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
