@@ -7,11 +7,11 @@
 <meta name="description" content="A possibility document prepared for the Executive Ministry of Food Technology. Architecture, systems, and what is now possible for the LoveWorld Kingdom." />
 <meta property="og:title" content="The Ministry of Food Technology · A Digital Architecture for the Mandate" />
 <meta property="og:description" content="A possibility document. The bigger picture of the new Ministry, made buildable." />
- 
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300;9..144,400;9..144,500;9..144,600;9..144,700;9..144,900&family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
- 
+
 <style>
   :root{
     --ink:#0d1a12;
@@ -55,23 +55,38 @@
     mix-blend-mode:multiply;
     background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.14 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
- 
+
   .wrap{max-width:1180px;margin:0 auto;padding:0 32px;position:relative;z-index:2}
- 
+
   /* ─── DOTxLabs wordmark ─────────────────── */
-  .brand{
+  .brand, a.brand, a.brand:visited{
     color:var(--brand);
     font-weight:600;
     text-transform:none !important;
     letter-spacing:.005em;
     white-space:nowrap;
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+    transition:border-color .25s ease, color .25s ease;
+  }
+  a.brand:hover, a.brand:focus-visible{
+    border-bottom-color:currentColor;
+    color:var(--brand-soft);
+  }
+  a.brand:focus-visible{
+    outline:2px solid var(--brand);
+    outline-offset:3px;
+    border-radius:2px;
   }
   section.dark .brand, section.forest .brand, .closing .brand{
     color:var(--brand-soft);
   }
- 
+  section.dark a.brand:hover, section.forest a.brand:hover, .closing a.brand:hover{
+    color:#a886cc;
+  }
+
   @media (max-width:720px){.wrap{padding:0 22px}}
- 
+
   /* ─── Topbar ─────────────────────── */
   .topbar{
     position:fixed;top:0;left:0;right:0;
@@ -109,7 +124,7 @@
     .topbar-meta span:first-child{display:none}
     .topbar-inner{padding:14px 22px}
   }
- 
+
   /* ─── HERO ─────────────────────── */
   .hero{
     position:relative;
@@ -159,7 +174,7 @@
     font-variation-settings:"opsz" 144, "SOFT" 100;
   }
   @media (max-width:820px){.hero-ornament{display:none}}
- 
+
   .doc-meta{
     font-size:10px;
     letter-spacing:.3em;
@@ -173,7 +188,7 @@
     content:'';width:36px;height:1px;background:var(--gold);
   }
   .doc-meta .sep{color:rgba(13,26,18,.25)}
- 
+
   h1.hero-title{
     font-family:var(--display);
     font-variation-settings:"opsz" 144, "SOFT" 0, "WONK" 1;
@@ -191,7 +206,7 @@
     font-variation-settings:"opsz" 144, "SOFT" 100, "WONK" 1;
   }
   h1.hero-title .gold-mark{color:var(--gold); font-style:italic; font-weight:300}
- 
+
   .hero-deck{
     margin-top:48px;
     max-width:600px;
@@ -201,7 +216,7 @@
     font-weight:400;
   }
   .hero-deck strong{font-weight:600;color:var(--ink)}
- 
+
   .hero-particulars{
     margin-top:96px;
     display:grid;
@@ -222,7 +237,7 @@
     line-height:1.3;
     font-variation-settings:"opsz" 24;
   }
- 
+
   /* ─── Intro ─────────────────────── */
   .intro{
     padding:90px 0;
@@ -304,7 +319,7 @@
     color:rgba(13,26,18,.62);
     margin-top:2px;
   }
- 
+
   /* ─── Chapter Frame ─────────────── */
   section.chapter{
     padding:130px 0;
@@ -321,7 +336,7 @@
   }
   section.cream{background:var(--cream)}
   section.paper{background:var(--paper)}
- 
+
   .chapter-tag{
     display:flex;align-items:baseline;gap:18px;
     font-family:var(--mono);
@@ -340,7 +355,7 @@
     line-height:1;
     font-variation-settings:"opsz" 72, "SOFT" 100;
   }
- 
+
   .chapter-kicker{
     font-size:11px;
     letter-spacing:.28em;
@@ -350,7 +365,7 @@
     margin-bottom:28px;
   }
   section.dark .chapter-kicker, section.forest .chapter-kicker{color:var(--gold-soft)}
- 
+
   h2.chapter-title{
     font-family:var(--display);
     font-variation-settings:"opsz" 144, "SOFT" 0;
@@ -368,7 +383,7 @@
     font-variation-settings:"opsz" 144, "SOFT" 100;
   }
   section.dark h2.chapter-title em, section.forest h2.chapter-title em{color:var(--gold-soft)}
- 
+
   p.lede{
     font-family:var(--display);
     font-size:24px;
@@ -380,7 +395,7 @@
     font-variation-settings:"opsz" 36, "SOFT" 50;
   }
   section.dark p.lede, section.forest p.lede{color:var(--bone)}
- 
+
   p.body{
     font-size:16px;
     line-height:1.65;
@@ -388,7 +403,7 @@
     max-width:62ch;
   }
   section.dark p.body, section.forest p.body{color:rgba(251,248,238,.82)}
- 
+
   /* ─── Quote ─────────── */
   .pull-quote{
     border-left:2px solid var(--gold);
@@ -417,7 +432,7 @@
     color:rgba(251,248,238,.6);
   }
   section.cream .pull-quote cite{color:rgba(13,26,18,.55)}
- 
+
   /* ─── Two col ─── */
   .two-col{
     display:grid;
@@ -426,7 +441,7 @@
     align-items:start;
   }
   @media (max-width:900px){.two-col{grid-template-columns:1fr;gap:40px}}
- 
+
   /* ─── Hierarchy Diagram ─────────── */
   .diagram-frame{
     margin-top:64px;
@@ -446,7 +461,7 @@
     color:var(--gold);font-weight:600;
   }
   .diagram-svg{width:100%;height:auto;display:block}
- 
+
   /* ─── Architecture Options ─────── */
   .options-row{
     margin-top:48px;
@@ -513,17 +528,17 @@
     background:var(--leaf);
   }
   .opt .cons li::before{background:var(--gold)}
- 
+
   /* ─── Chapter III · Page Mockups ─────────── */
   .showpiece-intro{
     font-size:17px;line-height:1.65;
     color:rgba(13,26,18,.8);
     max-width:64ch;
   }
- 
+
   /* import a monumental display sans for the mockups only */
   /* Bricolage Grotesque loaded in <head> */
- 
+
   .mockups{
     margin-top:64px;
     display:flex;
@@ -567,7 +582,7 @@
     line-height:1.6;
     max-width:64ch;
   }
- 
+
   /* device pairing: desktop + phone floating together (desktop only) */
   .device-pair{
     display:grid;
@@ -576,7 +591,7 @@
     align-items:start;
     perspective:1800px;
   }
- 
+
   /* The view-toggle pill — hidden on desktop, shown on mobile */
   .view-toggle{
     display:none;
@@ -609,7 +624,7 @@
     outline:2px solid var(--brand);
     outline-offset:2px;
   }
- 
+
   /* Mobile: stack pair, show toggle, control which device renders */
   @media (max-width:880px){
     .device-pair{
@@ -635,7 +650,7 @@
     .mockup-block[data-view="mobile"] .device-phone::before{display:none}
     .mockup-block[data-view="mobile"] .pview{border-radius:17px}
   }
- 
+
   /* ── Desktop browser frame ── */
   .device-desktop{
     border-radius:16px;
@@ -673,7 +688,7 @@
     flex-shrink:0;
   }
   .dview{position:relative;overflow:hidden;background:var(--bone)}
- 
+
   /* ── Phone frame ── */
   .device-phone{
     border-radius:30px;
@@ -700,7 +715,7 @@
   @media (max-width:880px){
     .device-phone{max-width:248px;margin:0 auto}
   }
- 
+
   /* ══════════ MOCKUP INTERIOR SYSTEM ══════════ */
   .mk{
     font-family:'Bricolage Grotesque', var(--body);
@@ -708,7 +723,7 @@
     text-rendering:optimizeLegibility;
   }
   .mk *{box-sizing:border-box}
- 
+
   /* nav */
   .mk-nav{
     display:flex;align-items:center;justify-content:space-between;
@@ -748,7 +763,7 @@
     letter-spacing:.04em;
     text-transform:uppercase;
   }
- 
+
   /* ── Editorial hero (homepage) ── */
   .mk-hero{
     position:relative;
@@ -808,7 +823,7 @@
     display:flex;align-items:center;gap:6px;
   }
   .mk-btn-text::after{content:'→';color:var(--terra,#b04a23)}
- 
+
   /* hero image — CSS-rendered lush earth composition */
   .mk-hero-right{
     position:relative;
@@ -859,7 +874,7 @@
     margin-top:5px;
     font-weight:500;
   }
- 
+
   /* directorate ticker strip */
   .mk-ticker{
     background:var(--ink);
@@ -882,7 +897,7 @@
   }
   .mk-ticker .tk-items span{display:flex;align-items:center;gap:24px}
   .mk-ticker .tk-items span::after{content:'·';color:var(--terra,#b04a23)}
- 
+
   /* editorial content band */
   .mk-editorial{
     padding:40px 36px;
@@ -937,7 +952,7 @@
     font-size:10px;line-height:1.55;
     color:rgba(13,26,18,.6);
   }
- 
+
   /* ── Directorate page interior ── */
   .mk-dir-hero{
     position:relative;
@@ -1013,7 +1028,7 @@
   }
   .mk-prog-main p{font-size:10px;color:rgba(13,26,18,.58);line-height:1.5}
   .mk-prog-arrow{color:var(--terra,#b04a23);font-size:14px}
- 
+
   /* ── Citizen page interior ── */
   .mk-cit-hero{
     position:relative;
@@ -1096,7 +1111,7 @@
     margin-bottom:5px;letter-spacing:-.01em;line-height:1.15;
   }
   .mk-cit-card p{font-size:9.5px;line-height:1.5;color:rgba(13,26,18,.6)}
- 
+
   /* ══════════ THE FOOD INTEGRITY INDEX — the centerpiece ══════════ */
   .mk-index{background:var(--bone)}
   .mk-index-hero{
@@ -1154,7 +1169,7 @@
     padding:6px 13px;border-radius:100px;
     letter-spacing:.04em;text-transform:uppercase;
   }
- 
+
   /* THE DATA VISUALIZATION — integrity gauge + distribution */
   .mk-dataviz{
     padding:30px 36px 36px;
@@ -1234,7 +1249,7 @@
   .dv-bar-row.safe .dv-bar-fill{background:linear-gradient(90deg,var(--leaf),#2f7a39)}
   .dv-bar-row.review .dv-bar-fill{background:linear-gradient(90deg,var(--gold-soft),var(--gold))}
   .dv-bar-row.flagged .dv-bar-fill{background:linear-gradient(90deg,#cf6839,var(--terra,#b04a23))}
- 
+
   /* results list */
   .mk-index-results{padding:26px 36px 34px;background:var(--bone)}
   .mk-index-results .mk-section-label{margin-bottom:14px;display:block}
@@ -1267,7 +1282,7 @@
   .mk-verdict.safe{background:rgba(62,155,74,.15);color:#2c7a38}
   .mk-verdict.review{background:rgba(198,154,60,.2);color:#856420}
   .mk-verdict.flagged{background:rgba(176,74,35,.14);color:#a8431e}
- 
+
   /* ── phone-specific compact interiors ── */
   .pview .mk-nav{padding:13px 15px}
   .pview .mk-navlinks{display:none}
@@ -1298,7 +1313,7 @@
   .pview .mk-cit-counter .cc-item .cc-num{font-size:22px}
   .pview .mk-index-search{max-width:none}
   .pview .mk-index-search .mk-search-cta{display:none}
- 
+
   /* mockup motion — runs once, static-safe */
   .js .mk-animate{opacity:0;transform:translateY(14px)}
   .js .mockup-block.in .mk-animate{
@@ -1327,7 +1342,7 @@
       stroke-dashoffset:var(--arc-off) !important;transition:none !important;
     }
   }
- 
+
   /* demoted architecture options */
   .arch-divider{
     margin-top:96px;
@@ -1353,9 +1368,9 @@
     color:rgba(13,26,18,.72);
     max-width:62ch;
   }
- 
- 
- 
+
+
+
   /* Keep desktop mockup proportions on narrow phones — scroll horizontally */
   @media (max-width:640px){
     .mockup-block[data-view="desktop"] .device-desktop{
@@ -1381,7 +1396,7 @@
     }
     .mockup-block[data-view="mobile"]::after{display:none}
   }
- 
+
   /* ─── Function Cards ─────────── */
   .functions-grid{
     margin-top:56px;
@@ -1452,7 +1467,7 @@
     position:absolute;left:0;top:2px;
     color:var(--gold);font-weight:600;
   }
- 
+
   /* ─── Citizen Layer Cards ──────── */
   .citizen-grid{
     margin-top:56px;
@@ -1502,7 +1517,7 @@
     line-height:1.55;
     color:rgba(251,248,238,.78);
   }
- 
+
   /* ─── Anchor Systems ─────── */
   .anchors-stack{margin-top:56px;display:flex;flex-direction:column;gap:22px}
   .anchor{
@@ -1581,7 +1596,7 @@
     color:var(--forest);
     font-family:var(--mono);
   }
- 
+
   /* ─── Path Forward Phases ─────── */
   .phases-row{
     margin-top:48px;
@@ -1655,7 +1670,7 @@
     line-height:1.7;
     color:rgba(13,26,18,.78);
   }
- 
+
   /* ─── Closing ─── */
   .closing{
     padding:140px 0 100px;
@@ -1718,6 +1733,13 @@
     font-weight:300;
     color:var(--gold-soft);
   }
+  .signoff .signname{
+    display:block;
+  }
+  .signoff .dot-letter{
+    color:var(--brand-soft);
+    font-weight:600;
+  }
   .signoff .name span{
     display:block;
     font-family:var(--mono);
@@ -1735,7 +1757,7 @@
     text-align:right;
   }
   @media (max-width:640px){.signoff .contact{text-align:left}}
- 
+
   /* ─── Reveal ─── */
   .js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
   .js .reveal.in{opacity:1;transform:translateY(0)}
@@ -1743,7 +1765,7 @@
     .js .reveal{opacity:1;transform:none;transition:none}
     html{scroll-behavior:auto}
   }
- 
+
   /* ─── Print / PDF ─── */
   @media print{
     *{ -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important; }
@@ -1754,7 +1776,7 @@
     section.chapter, .anchor, .func, .opt, .citizen-card, .phase{break-inside:avoid;page-break-inside:avoid}
     .hero{padding:60px 0 40px}
   }
- 
+
   /* ─── Mobile hardening · tablet ─── */
   @media (max-width:640px){
     section.chapter{padding:80px 0}
@@ -1784,7 +1806,7 @@
     .growth-note{padding:26px 24px}
     .func{padding:26px 22px 30px}
   }
- 
+
   /* ─── Mobile hardening · narrow phone ~380px ─── */
   @media (max-width:440px){
     .wrap{padding:0 18px}
@@ -1831,13 +1853,13 @@
 </style>
 </head>
 <body>
- 
+
 <!-- ───── Topbar ───── -->
 <div class="topbar">
   <div class="topbar-inner">
     <div class="topbar-mark">
       <div class="x">x</div>
-      <span><span class="brand">DOTxLabs</span> · Possibility Document</span>
+      <span><a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a> · Possibility Document</span>
     </div>
     <div class="topbar-meta">
       <span>For the Executive Ministry of Food Technology</span>
@@ -1845,7 +1867,7 @@
     </div>
   </div>
 </div>
- 
+
 <!-- ═══════════════ HERO ═══════════════ -->
 <section class="hero">
   <div class="hero-grid"></div>
@@ -1856,17 +1878,17 @@
       <span class="sep">·</span>
       <span>The Executive Ministry of Food Technology</span>
       <span class="sep">·</span>
-      <span>By <span class="brand">DOTxLabs</span></span>
+      <span>By <a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a></span>
     </div>
- 
+
     <h1 class="hero-title">
       A digital architecture <em>equal to</em> <span class="gold-mark">the Mandate.</span>
     </h1>
- 
+
     <p class="hero-deck">
       A vision of what is possible for the Executive Ministry of Food Technology. The systems, the structures, and the economic engine that the eleven functions of the Ministry call for. <strong>Every piece named here is buildable.</strong>
     </p>
- 
+
     <dl class="hero-particulars">
       <div>
         <dt>Subject</dt>
@@ -1874,7 +1896,7 @@
       </div>
       <div>
         <dt>Prepared By</dt>
-        <dd><span class="brand">DOTxLabs</span> · Building Across Continents</dd>
+        <dd><a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a> · Building Across Continents</dd>
       </div>
       <div>
         <dt>Audience</dt>
@@ -1887,7 +1909,7 @@
     </dl>
   </div>
 </section>
- 
+
 <!-- ═══════════════ INTRO ═══════════════ -->
 <section class="intro">
   <div class="wrap">
@@ -1897,9 +1919,9 @@
       This document responds to the directive from Highly Esteemed Pastor Tom Obiazi: that the existing Loveworld Department of Agriculture website be upgraded into the website of the Executive Ministry of Food Technology, and that a bigger picture of the new Ministry be presented for consideration.
     </p>
     <p class="reveal">
-      We reviewed all eleven functions of the Ministry. This document focuses on the seven where <span class="brand">DOTxLabs</span> can be of most service, the functions where design, technology, and growth meet. What follows is the bigger picture: the architecture, those seven functions made into working systems, the Citizen Layer that draws Citizens of the LoveWorld Kingdom into the work, the anchor systems where the Ministry's authority compounds, and the path from this vision to its reality.
+      We reviewed all eleven functions of the Ministry. This document focuses on the seven where <a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a> can be of most service, the functions where design, technology, and growth meet. What follows is the bigger picture: the architecture, those seven functions made into working systems, the Citizen Layer that draws Citizens of the LoveWorld Kingdom into the work, the anchor systems where the Ministry's authority compounds, and the path from this vision to its reality.
     </p>
- 
+
     <div class="toc reveal">
       <div class="toc-item">
         <div class="toc-num">I</div>
@@ -1953,17 +1975,17 @@
     </div>
   </div>
 </section>
- 
+
 <!-- ═══════════════ I. THE MANDATE ═══════════════ -->
 <section class="chapter dark">
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">I</span> Chapter One · The Mandate</div>
     <div class="chapter-kicker reveal">The spiritual frame</div>
- 
+
     <h2 class="chapter-title reveal">
       The mandate began with a word. <em>Now it requires a system.</em>
     </h2>
- 
+
     <div class="two-col">
       <div class="reveal">
         <p class="lede" style="margin-bottom:28px;">
@@ -1976,7 +1998,7 @@
           We studied all eleven. This document gives its attention to the seven where our work as designers and builders matters most, translating them into systems that can be executed at scale, with the economic value the Ministry has been instructed to produce.
         </p>
       </div>
- 
+
       <div class="reveal">
         <div class="pull-quote">
           <blockquote>
@@ -1984,7 +2006,7 @@
           </blockquote>
           <cite>Highly Esteemed Pastor Tom Obiazi, on the founding of the Ministry</cite>
         </div>
- 
+
         <div class="pull-quote">
           <blockquote>
             "Every problem comes along with its solution; the bigger the problem, the bigger the testimony."
@@ -1995,33 +2017,33 @@
     </div>
   </div>
 </section>
- 
+
 <!-- ═══════════════ II. DIRECT REQUEST ═══════════════ -->
 <section class="chapter">
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">II</span> Chapter Two · The New Structure</div>
     <div class="chapter-kicker reveal">From Department to Ministry</div>
- 
+
     <h2 class="chapter-title reveal">
       The greater <em>includes</em> the lesser.
     </h2>
- 
+
     <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
       The Loveworld Department of Agriculture takes its new place as a Directorate inside the Executive Ministry of Food Technology. The Ministry sits above it. The hierarchy below illustrates the shape: the Ministry as parent, the Directorates as operating arms with Agriculture among them, the Programs underneath, and a shared foundation of data and governance below it all.
     </p>
- 
+
     <div class="diagram-frame reveal">
       <div class="diagram-label">Diagram 01 · Ministry Hierarchy</div>
       <svg class="diagram-svg" viewBox="0 0 1100 580" xmlns="http://www.w3.org/2000/svg" aria-labelledby="hierarchy-title">
         <title id="hierarchy-title">Hierarchy of the Executive Ministry of Food Technology</title>
- 
+
         <!-- CEC -->
         <g>
           <rect x="430" y="20" width="240" height="50" rx="25" ry="25" fill="#0d1a12"/>
           <text x="550" y="42" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="9" letter-spacing="2.4">OVERSIGHT</text>
           <text x="550" y="60" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="17" font-weight="500">Highly Esteemed CEC</text>
         </g>
- 
+
         <!-- Ministry -->
         <g>
           <rect x="340" y="115" width="420" height="80" rx="40" ry="40" fill="#0b4d2c"/>
@@ -2029,7 +2051,7 @@
           <text x="550" y="168" text-anchor="middle" fill="#fbf8ee" font-family="Fraunces,serif" font-size="22" font-weight="500">Ministry of Food Technology</text>
           <text x="550" y="185" text-anchor="middle" fill="#dbb868" font-family="Fraunces,serif" font-size="11" font-style="italic">Eleven Functions · One Mandate</text>
         </g>
- 
+
         <!-- Directorates: focused = full color, others muted -->
         <g>
           <rect x="40" y="255" width="200" height="74" rx="37" ry="37" fill="#0b4d2c" stroke="#0b4d2c"/>
@@ -2061,7 +2083,7 @@
           <text x="990" y="301" text-anchor="middle" fill="rgba(13,26,18,.55)" font-family="Fraunces,serif" font-size="14" font-weight="500">Collaborations</text>
           <text x="990" y="316" text-anchor="middle" fill="rgba(13,26,18,.4)" font-family="Manrope,sans-serif" font-size="10">Directorate</text>
         </g>
- 
+
         <!-- Programs: focused = full, others muted -->
         <g>
           <rect x="50" y="395" width="180" height="46" rx="23" ry="23" fill="#f5efde" stroke="#3e9b4a" stroke-width="1.5"/>
@@ -2088,13 +2110,13 @@
           <text x="940" y="418" text-anchor="middle" fill="#0d1a12" font-family="Manrope,sans-serif" font-size="11" font-weight="500">Confab Platform</text>
           <text x="940" y="432" text-anchor="middle" fill="#3e9b4a" font-family="Manrope,sans-serif" font-size="9" letter-spacing="1.4">PROGRAM</text>
         </g>
- 
+
         <!-- Foundation -->
         <g>
           <rect x="40" y="488" width="1020" height="32" rx="16" ry="16" fill="#063b20"/>
           <text x="550" y="508" text-anchor="middle" fill="#dbb868" font-family="Manrope,sans-serif" font-size="11" letter-spacing="2.6">FOUNDATION · Shared Data · Auth · Analytics · Governance</text>
         </g>
- 
+
         <!-- Legend -->
         <g>
           <rect x="40" y="545" width="16" height="16" rx="8" ry="8" fill="#0b4d2c"/>
@@ -2104,7 +2126,7 @@
           <rect x="610" y="545" width="16" height="16" rx="8" ry="8" fill="#c69a3c"/>
           <text x="634" y="557" fill="rgba(13,26,18,.7)" font-family="Manrope,sans-serif" font-size="11">Primary Directorate (LDA)</text>
         </g>
- 
+
         <!-- Connections -->
         <line x1="550" y1="70" x2="550" y2="115" stroke="#0d1a12" stroke-width="1.5"/>
         <path d="M 380,195 Q 250,225 140,255" stroke="#0b4d2c" stroke-width="1" fill="none"/>
@@ -2112,7 +2134,7 @@
         <path d="M 600,195 L 580,255" stroke="#0b4d2c" stroke-width="1" fill="none"/>
         <path d="M 700,195 Q 750,225 800,255" stroke="#0b4d2c" stroke-width="1" fill="none"/>
         <path d="M 750,195 Q 870,225 990,255" stroke="rgba(13,26,18,.25)" stroke-width="1" fill="none"/>
- 
+
         <line x1="220" y1="329" x2="140" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
         <line x1="290" y1="329" x2="340" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
         <line x1="360" y1="329" x2="540" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
@@ -2120,29 +2142,29 @@
         <line x1="450" y1="329" x2="940" y2="395" stroke="#c69a3c" stroke-width="1" fill="none"/>
       </svg>
     </div>
- 
+
     <p class="body reveal" style="margin-top:32px;font-size:14.5px;color:rgba(13,26,18,.62);max-width:64ch;">
       The diagram shows the whole Ministry. The boxes in green are the Directorates and programs this document gives its attention to, the seven functions where our work matters most. The rest are no less part of the Ministry, they simply sit outside what design and technology address first. Final naming and grouping rests with Ministry leadership and Highly Esteemed CEC.
     </p>
   </div>
 </section>
- 
+
 <!-- ═══════════════ III. THE WEBSITE, SEEN ═══════════════ -->
 <section class="chapter cream">
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">III</span> Chapter Three · The Website, Seen</div>
     <div class="chapter-kicker reveal">What the Ministry looks like online</div>
- 
+
     <h2 class="chapter-title reveal">
       Not described. <em>Shown.</em>
     </h2>
- 
+
     <p class="showpiece-intro reveal">
       The directive was to redesign the website so it carries the weight of the Ministry. So here it is, drawn out. Four of the pages that would anchor the new site, each shown on desktop and on the phone where most Citizens will meet it. These are design directions, a distinct identity built for the Ministry alone, meant to show the feel before a single line of the real thing is written.
     </p>
- 
+
     <div class="mockups">
- 
+
       <!-- ═══ Mockup 1: Ministry Homepage ═══ -->
       <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
@@ -2157,7 +2179,7 @@
             <button type="button" data-view="mobile">Mobile</button>
           </div>
           <div class="device-pair">
- 
+
           <!-- desktop -->
           <div class="device-desktop mk-animate">
             <div class="dchrome">
@@ -2225,7 +2247,7 @@
               </div>
             </div>
           </div>
- 
+
           <!-- phone -->
           <div class="device-phone mk-animate d1">
             <div class="pview">
@@ -2274,10 +2296,10 @@
               </div>
             </div>
           </div>
- 
+
         </div>
       </div>
- 
+
       <!-- ═══ Mockup 2: Directorate Page ═══ -->
       <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
@@ -2292,7 +2314,7 @@
             <button type="button" data-view="mobile">Mobile</button>
           </div>
           <div class="device-pair">
- 
+
           <div class="device-desktop mk-animate">
             <div class="dchrome">
               <div class="dchrome-dot" style="background:#e0685a"></div>
@@ -2351,7 +2373,7 @@
               </div>
             </div>
           </div>
- 
+
           <div class="device-phone mk-animate d1">
             <div class="pview">
               <div class="mk">
@@ -2394,10 +2416,10 @@
               </div>
             </div>
           </div>
- 
+
         </div>
       </div>
- 
+
       <!-- ═══ Mockup 3: Citizen Page ═══ -->
       <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
@@ -2412,7 +2434,7 @@
             <button type="button" data-view="mobile">Mobile</button>
           </div>
           <div class="device-pair">
- 
+
           <div class="device-desktop mk-animate">
             <div class="dchrome">
               <div class="dchrome-dot" style="background:#e0685a"></div>
@@ -2468,7 +2490,7 @@
               </div>
             </div>
           </div>
- 
+
           <div class="device-phone mk-animate d1">
             <div class="pview">
               <div class="mk">
@@ -2510,10 +2532,10 @@
               </div>
             </div>
           </div>
- 
+
         </div>
       </div>
- 
+
       <!-- ═══ Mockup 4: The Food Integrity Index — CENTERPIECE ═══ -->
       <div class="mockup-block reveal" data-view="desktop">
         <div class="mockup-caption">
@@ -2528,7 +2550,7 @@
             <button type="button" data-view="mobile">Mobile</button>
           </div>
           <div class="device-pair">
- 
+
           <div class="device-desktop mk-animate">
             <div class="dchrome">
               <div class="dchrome-dot" style="background:#e0685a"></div>
@@ -2633,7 +2655,7 @@
               </div>
             </div>
           </div>
- 
+
           <div class="device-phone mk-animate d1">
             <div class="pview">
               <div class="mk mk-index">
@@ -2722,12 +2744,12 @@
               </div>
             </div>
           </div>
- 
+
         </div>
       </div>
- 
+
     </div>
- 
+
     <!-- Demoted architecture options -->
     <div class="arch-divider reveal">
       <div class="ad-label">One Decision Behind the Design</div>
@@ -2736,9 +2758,9 @@
         The pages above can be built under any of three architectures. The choice is presentational, not structural. The systems behind the site stay the same whichever way the Ministry goes.
       </p>
     </div>
- 
+
     <div class="options-row">
- 
+
       <div class="opt reveal">
         <div class="opt-num">Option 01</div>
         <h3>Single <em>unified</em> site</h3>
@@ -2755,7 +2777,7 @@
           <li>Homepage can crowd as Directorates grow</li>
         </ul>
       </div>
- 
+
       <div class="opt reveal">
         <div class="opt-num">Option 02</div>
         <h3>Federated <em>ecosystem</em></h3>
@@ -2772,7 +2794,7 @@
           <li>Slightly longer initial setup</li>
         </ul>
       </div>
- 
+
       <div class="opt reveal">
         <div class="opt-num">Option 03</div>
         <h3>Hybrid <em>satellite</em></h3>
@@ -2788,11 +2810,11 @@
           <li>Two governance models in one Ministry</li>
         </ul>
       </div>
- 
+
     </div>
- 
+
     <p class="body reveal" style="margin-top:40px;font-size:16px;line-height:1.7;max-width:62ch;">
-      <span class="brand">DOTxLabs</span> is ready to build any of the three. The recommendation, when the time comes, will follow from the conversation about how the Ministry intends to grow.
+      <a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a> is ready to build any of the three. The recommendation, when the time comes, will follow from the conversation about how the Ministry intends to grow.
     </p>
   </div>
 </section>
@@ -2801,17 +2823,17 @@
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">IV</span> Chapter Four · The Functions, Made Digital</div>
     <div class="chapter-kicker reveal">Where the mandate becomes operational</div>
- 
+
     <h2 class="chapter-title reveal">
       Seven of the Ministry's functions, <em>made into working systems.</em>
     </h2>
- 
+
     <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
-      We studied all eleven functions. The seven below are where design, technology, and growth carry the most weight, and where <span class="brand">DOTxLabs</span> can serve the Ministry directly. Each is shown as something buildable. The deeper mechanics stay for the working sessions, where they belong.
+      We studied all eleven functions. The seven below are where design, technology, and growth carry the most weight, and where <a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a> can serve the Ministry directly. Each is shown as something buildable. The deeper mechanics stay for the working sessions, where they belong.
     </p>
- 
+
     <div class="functions-grid">
- 
+
       <div class="func reveal">
         <div class="func-head"><div class="func-num">01</div><div class="func-cat">Awareness · Public</div></div>
         <h4>Global <em>Awareness Engine</em></h4>
@@ -2822,7 +2844,7 @@
           <li>A clear view of what is landing, nation by nation</li>
         </ul>
       </div>
- 
+
       <div class="func reveal">
         <div class="func-head"><div class="func-num">03</div><div class="func-cat">Data · Producers</div></div>
         <h4>Safe Producer <em>Database</em></h4>
@@ -2833,7 +2855,7 @@
           <li>Introductions, made under Ministry trust</li>
         </ul>
       </div>
- 
+
       <div class="func reveal">
         <div class="func-head"><div class="func-num">04</div><div class="func-cat">Innovation · IP</div></div>
         <h4>Food Tech <em>Innovation Exchange</em></h4>
@@ -2844,7 +2866,7 @@
           <li>A vetted circle of qualified licensees</li>
         </ul>
       </div>
- 
+
       <div class="func reveal">
         <div class="func-head"><div class="func-num">05</div><div class="func-cat">Capital · Producers</div></div>
         <h4>Producer <em>Funding Network</em></h4>
@@ -2855,7 +2877,7 @@
           <li>Oversight and reporting for Ministry leadership</li>
         </ul>
       </div>
- 
+
       <div class="func reveal">
         <div class="func-head"><div class="func-num">06</div><div class="func-cat">Data · Farmers</div></div>
         <h4>Global <em>Farmer Registry</em></h4>
@@ -2866,7 +2888,7 @@
           <li>A personal home for every farmer in the network</li>
         </ul>
       </div>
- 
+
       <div class="func reveal">
         <div class="func-head"><div class="func-num">09</div><div class="func-cat">Structure · LDA</div></div>
         <h4>Agriculture as <em>Primary Directorate</em></h4>
@@ -2877,7 +2899,7 @@
           <li>The Confab, elevated to a Ministry event</li>
         </ul>
       </div>
- 
+
       <div class="func reveal" style="background:linear-gradient(180deg, rgba(198,154,60,.07), var(--cream));">
         <div class="func-head"><div class="func-num">11</div><div class="func-cat" style="color:var(--gold)">Economic · Mandatory</div></div>
         <h4>Economic <em>Value, by Design</em></h4>
@@ -2888,79 +2910,79 @@
           <li>Growth that pays for the next stage of growth</li>
         </ul>
       </div>
- 
+
     </div>
   </div>
 </section>
- 
+
 <!-- ═══════════════ V. CITIZEN LAYER ═══════════════ -->
 <section class="chapter forest">
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">V</span> Chapter Five · The Citizen Layer</div>
     <div class="chapter-kicker reveal">How Citizens of the LoveWorld Kingdom become active</div>
- 
+
     <h2 class="chapter-title reveal">
       A website carries information. A <em>movement</em> carries Citizens.
     </h2>
- 
+
     <p class="body reveal" style="font-size:17.5px;line-height:1.65;max-width:64ch;">
       The Ministry is not for spectators. Citizens of the LoveWorld Kingdom are already engaged in worship, evangelism, and prayer across every continent. The Ministry of Food Technology gives them a way to participate in food sovereignty too. What follows are five systems that turn readers into contributors.
     </p>
- 
+
     <div class="citizen-grid">
- 
+
       <div class="citizen-card reveal">
         <div class="citizen-icon">α</div>
         <h4>The <em>Watchmen</em> Network</h4>
         <p>Every Citizen can scan and report a food product they encounter. Their reports feed the Global Food Integrity Index. They become contributors to the work, not consumers of it.</p>
       </div>
- 
+
       <div class="citizen-card reveal">
         <div class="citizen-icon">β</div>
         <h4>The <em>Pledge</em> &amp; Profile</h4>
         <p>Citizens take the "Everyone a Farmer" pledge and receive a Ministry profile, dashboard, and recognition badges. Their participation becomes visible, trackable, and celebrated within the Kingdom.</p>
       </div>
- 
+
       <div class="citizen-card reveal">
         <div class="citizen-icon">γ</div>
         <h4>Local <em>Champions</em></h4>
         <p>Citizens apply to become Ministry Local Champions in their city, get trained, and lead awareness gatherings. They are recognised on the Ministry website and through KingsChat as official representatives of the work.</p>
       </div>
- 
+
       <div class="citizen-card reveal">
         <div class="citizen-icon">δ</div>
         <h4>Global <em>Mission Days</em></h4>
         <p>Coordinated worldwide actions on specific days. Audit your pantry. Plant one seed. Share one warning. Live counters show global Citizen participation in real time across every nation.</p>
       </div>
- 
+
       <div class="citizen-card reveal">
         <div class="citizen-icon">ε</div>
         <h4>The Daily <em>Food Vision Word</em></h4>
         <p>A short daily devotional drawing on the teachings of the President of the LoveWorld Kingdom regarding food, health, and divine sovereignty. Subscribable through the Ministry. A habit channel that compounds over time.</p>
       </div>
- 
+
     </div>
- 
+
     <p class="body reveal" style="margin-top:56px;font-size:16px;line-height:1.7;max-width:62ch;">
       Each system gives the Ministry something to act on, and each Citizen who joins becomes part of a network the Ministry can reach. The information runs both ways: the Ministry equips the Citizen, the Citizen equips the Ministry. None of this works as a one-time launch. It is the kind of thing that grows, or quietly dies, depending on whether someone keeps tending it.
     </p>
   </div>
 </section>
- 
+
 <!-- ═══════════════ VI. ANCHOR SYSTEMS ═══════════════ -->
 <section class="chapter dark">
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">VI</span> Chapter Six · The Anchor Systems</div>
     <div class="chapter-kicker reveal">Where the Ministry's authority and revenue compound</div>
- 
+
     <h2 class="chapter-title reveal">
       Two systems do <em>uneven amounts of work.</em>
     </h2>
- 
+
     <p class="body reveal" style="font-size:17.5px;line-height:1.65;max-width:64ch;">
       Across the Ministry's functions, two systems carry more than their share. One establishes the Ministry's public authority on food integrity worldwide. The other turns the Ministry's innovation into recurring revenue. They reinforce each other. The first creates the trust. The second turns it to account.
     </p>
- 
+
     <div class="anchors-stack">
       <div class="anchor reveal">
         <div class="anchor-side">
@@ -2978,7 +3000,7 @@
           <p class="impact">→ The Ministry becomes the global reference</p>
         </div>
       </div>
- 
+
       <div class="anchor reveal">
         <div class="anchor-side">
           <div class="anchor-tag">Anchor System 02 · Private</div>
@@ -2996,7 +3018,7 @@
         </div>
       </div>
     </div>
- 
+
     <div class="pull-quote reveal" style="margin-top:64px;max-width:60ch;">
       <blockquote>
         "We have to challenge ourselves and be innovative so as to change the world. Get to this level of thinking. No small dreams, do big things!"
@@ -3005,21 +3027,21 @@
     </div>
   </div>
 </section>
- 
+
 <!-- ═══════════════ VII. THE PATH FORWARD ═══════════════ -->
 <section class="chapter cream">
   <div class="wrap">
     <div class="chapter-tag reveal"><span class="roman">VII</span> Chapter Seven · The Path Forward</div>
     <div class="chapter-kicker reveal">How a work of this scope unfolds</div>
- 
+
     <h2 class="chapter-title reveal">
       A work of this scope <em>unfolds in phases.</em>
     </h2>
- 
+
     <p class="body reveal" style="font-size:17px;line-height:1.65;max-width:64ch;">
       Nothing of this magnitude is built in a single push. A foundation first. Then the Citizen Layer that activates the Kingdom. Then the anchor systems that establish authority and revenue. Then the Operating System that coordinates the whole. And past the build, the part that matters most: keeping it growing.
     </p>
- 
+
     <div class="phases-row">
       <div class="phase reveal">
         <div class="phase-num">1</div>
@@ -3042,31 +3064,31 @@
         <p>The Funding Network, the oversight dashboards, the inter-Ministry connections. The whole Ministry, coordinated from one place.</p>
       </div>
     </div>
- 
+
     <div class="growth-note reveal">
       <div class="growth-note-label">And then, the long work</div>
       <p>
         A platform like this is not finished when it launches. It is fed. The awareness has to keep reaching. The Citizen systems have to keep drawing people in. The Index has to keep earning its authority. The best version of this is a standing relationship, where the people who built it stay close enough to help it grow, year after year. That is the work we want.
       </p>
     </div>
- 
+
     <p class="partner-line reveal">
-      This is the work <span class="brand">DOTxLabs</span> is built for.
+      This is the work <a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a> is built for.
     </p>
   </div>
 </section>
- 
+
 <!-- ═══════════════ CLOSING ═══════════════ -->
 <section class="closing">
   <div class="wrap">
     <p class="closing-quote reveal">
       The mandate is already <em>finished.</em> The architecture has simply been <em>waiting for its moment.</em>
     </p>
- 
+
     <div class="signoff reveal">
       <div class="name">
-        DOT — <em>David OluwaTomisin Ajai</em>
-        <span>Founder · <span class="brand">DOTxLabs</span></span>
+        <span class="signname"><span class="dot-letter">D</span>avid <span class="dot-letter">O</span>luwa<span class="dot-letter">T</span>omisin Ajai</span>
+        <span>Founder · <a class="brand" href="https://www.dotxlabs.com/about" target="_blank" rel="noopener">DOTxLabs</a></span>
       </div>
       <div class="contact">
         david@dotxlabs.com<br>
@@ -3076,7 +3098,7 @@
     </div>
   </div>
 </section>
- 
+
 <script>
   document.documentElement.classList.add('js');
   const els = document.querySelectorAll('.reveal');
@@ -3089,7 +3111,7 @@
     });
   }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
   els.forEach(el => io.observe(el));
- 
+
   // Mockup view toggle (Desktop / Mobile)
   document.querySelectorAll('.view-toggle').forEach(group => {
     const block = group.closest('.mockup-block');
